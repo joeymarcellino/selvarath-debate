@@ -28,6 +28,10 @@
 \definecolor{notegray}{gray}{0.42}
 \newcommand{\joey}[1]{{\color{red}#1}}
 \newcommand{\claude}[1]{{\color{blue}#1}}
+% Jack's markup: \jadd = new text, \jack = Jack's notes; both green, notes in brackets. Cut text is removed.
+\definecolor{jackgreen}{RGB}{0,135,60}
+\DeclareRobustCommand{\jadd}[1]{{\hypersetup{linkcolor=jackgreen}\color{jackgreen}#1}}
+\DeclareRobustCommand{\jack}[1]{{\hypersetup{linkcolor=jackgreen}\color{jackgreen}\sffamily\small [#1]}}
 \newcommand{\ournote}[1]{{\color{orange!70!black}[Open: #1]}}
 \newcommand{\pp}{points}
 
@@ -41,7 +45,17 @@
 
 \begin{document}
 \maketitle
+\noindent{\sffamily\small\joey{red is you}, \jadd{green is me (new text, notes in [brackets]). cut stuff is just gone. on
+your sections I only left notes. (a)/(b) means either works, your pick.}}
+
+\medskip
 \joey{I think the gate is not really that important and would rather make a weaker claim without hedging than a stronger one with}
+
+\jack{agreed, gate's out of the title. asked astra and fable though and both said ``did not improve'' can't stand as
+is, a small gain at six isn't ruled out. options: (a) ``Does limited judge-directed verification help AI debate
+judges?'' (b) ``AI debate judges made more errors on average with one fact check offered than with none or six'' (c)
+``Average judge error in AI debate was not detectably lower with limited judge-directed verification''. fable and neon
+liked (a), astra (b). thoughts?}
 
 % Section files. Joey: abstract, introduction, background, discussion. Jack: methods, results, limits, appendix.
 \begin{abstract}
