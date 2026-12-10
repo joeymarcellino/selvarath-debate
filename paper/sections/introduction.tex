@@ -7,8 +7,9 @@
 The goal of the \emph{scalable oversight} agenda in AI safety is to develop protocols by which powerful,
 untrusted AIs can be effectively supervised by weaker, trusted systems (which might include both humans and AIs).
 One such proposed protocol is \emph{Debate} [cite], where two untrusted debaters each attempt to convince a trusted judge that their respective answer to some question is correct.
-Under idealized assumptions, the optimal strategy for each debater is to tell the truth [cite],
+Under idealized assumptions, in all Nash equilibria both debaters try to tell the truth [cite],
 \jack{theory says honest wins under ideal assumptions, not that both should tell the truth}
+\joey{changed to Nash equilibrium rather than optimal, which is direct quote from the original Irving paper}
 making debate valuable both during training as a means of incentivizing honesty [cite] and during inference as a check on untrusted outputs [cite].
 
 The relevant cases for scalable oversight are those where the debaters are more powerful than the judge, but this asymmetry can take multiple forms.
@@ -18,29 +19,32 @@ This could be for trivial reasons (e.g. differing knowledge date cutoffs in trai
 or more exotic ones (e.g. the setting of AIs undertaking novel scientific research).
 
 Khan \emph{et al.} [cite] study inference-time debate with knowledge asymmetry on a reading comprehension task [cite],
-where the asymmetry is induced by witholding the text from the judge.
-\jack{typo: withholding}
+where the asymmetry is induced by withholding the text from the judge.
 Alone, this introduces a possible failure mode where the debaters simply contradict each other, and the judge has no reason to prefer one account to the other;
 as such, the debaters are given access to a tool allowing them to provide the judge with verified quotes from the text as evidence.
 Khan \emph{et al.} note that the relevant forms of evidence and corresponding tools will vary across settings,
 and posit that ``such tool-use capabilities will help judges to decide debates more quickly and accurately.''
-\jack{this quote is about debater tools, so ``a judge-side version of this hypothesis''}
 
-We investigate a version of this hypothesis, constructing debates over fictional worlds with the world descriptions hidden from the judge,
+We investigate a judge-side version of this hypothesis, constructing debates over fictional worlds with the world descriptions hidden from the judge,
 and giving the judge (rather than the debaters) limited access to an oracle to verify specific factual claims.
 Modeling tool use of this sort as costly [cite], we assess judge performance as a function of query budget across multiple capability levels.
 \jack{we didn't price anything or vary capability. maybe ``we vary how many checks the judge may make (0, 1, 2 or 6)
 for seven judges''}
-The judge faces a pure decision problem, in which extra information cannot hurt a rational decision-maker.
-\jack{only true in expectation for an ideal judge. harm has to come from how real judges use checks, or from other
-differences between conditions}
-Surprisingly, we find that limited verification does not necessarily improve performance, and in fact may worsen it, especially given very few queries;
+\joey{we're for sure varying judge capability, no? we don't have an explicit metric but e.g. haiku < sonnet < opus is common-sensically a capability ladder.
+    similarly, we don't explicitly assign a price to each query, but we're working under the assumption that in the real world verification
+will be limited, because of time, compute, or other practical constraints, summarized as ``costs''}
+The judge faces a pure decision problem, in which extra information cannot hurt an ideal rational decision-maker in expectation.
+Counterintuitively, we find that limited verification does not necessarily improve performance, and in fact may worsen it, especially given very few queries;
 \jack{asked astra and fable, both said this can't be ``surprisingly'' since it was our preregistered prediction from
 the pilot (cite it for that only, its oracle had bugs). worth adding the scale and numbers (\errKzero\% none,
 \errKone\% one, \errKsix\% six)}
-judges sometimes selected true but irrelevant statements made by the dishonest debater for verification, and over-weighted the resulting confirmation.
+\joey{changed to ``counterintuitively''}
+we record an average error rate over the seven judge models of \errKone\% with one query available,
+as compared to \errKnone\% with no queries and \errKsix\% with six.
+We observe that judges sometimes select true but non-decisive statements made by the dishonest debater for verification,
+and relied too heavily on the resulting confirmation in their decision (per self-reported explanations).
 \jack{that's exploratory, and it's not really ``irrelevant''/``over-weighted'': judges checked a true fact the
 dishonest debater raised and took the yes as support. neon says mention the other pattern too (a loose check of the
 honest side's point getting a literal no)}
-Our results are relevant for any implementation of debate incorporating limited judge tool access.
-\jack{bit broad, maybe ``designs where the judge directs a limited verification tool''}
+\joey{hedged slightly with ``we observe,'' which is straighforwardly true}
+Our results are relevant for implementations of debate where the judge directs a limited verification tool.

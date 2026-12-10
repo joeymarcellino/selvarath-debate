@@ -1,11 +1,10 @@
-% Joey's section. Replace the placeholder below.
 \section{Background and related work}
 \label{sec:background}
 
 \paragraph{Debate and the cost of checking.}
 Debate was proposed as a way for a weak judge to oversee stronger systems: two models argue for differing answers and
 the judge only has to decide who argued better \citep{irving2018debate}. With optimal debaters, a polynomial-time
-judge can in this way decide any problem in PSPACE. Much of the theory since then concerns how little the judge needs
+judge can in this way decide any problem in PSPACE. Much of the related theory concerns how little the judge needs
 to check. A verifier can decide such a debate after reading a constant number of bits of it
 \citep{condon1995pcds}; \citet{browncohen2024doubly} give protocols in which the verifier makes a constant number of
 queries to an oracle standing for human judgment; and \citet{browncohen2026dqc} show that a number of queries to the
@@ -14,14 +13,14 @@ the protocol, and not the judge's discretion, that fixes what gets checked: the 
 claims via the debaters or random choice, which are then verified explicitly.
 \jack{Condon is 1995, not really ``since then''. and the 2026 result is for a stated class (PSPACE/poly), worth
 saying}
+\joey{good catch. the claim about the original protocol already says PSPACE, do you want more qualification?} 
 The guarantees also assume debaters that play well. A bounded honest
 debater can lose to a flawed argument if the flaw is sufficiently difficult to locate
 (the so-called ``obfuscated arguments'' tactic) \citep{barnes2020obfuscated}, a problem that
 later protocols address under further assumptions \citep{browncohen2025prover}.
 Our experiment keeps the setting of a small verification budget, but following previous empirical work [cite] we do not
 enforce any particular structure with respect to the claims,
-and deviate from previous work by allowing the judge to freely choose what to verify.
-\jack{not totally free, the gate limits what it can ask}
+and deviate from previous work by allowing the judge to choose what to verify.
 
 \paragraph{Experiments with language models.}
 Early studies with human judges and one or two rounds of argument found no benefit from debate
