@@ -24,37 +24,28 @@ and deviate from previous work by allowing the judge to choose what to verify.
 
 \paragraph{Experiments with language models.}
 Early studies with human judges and one or two rounds of argument found no benefit from debate
-\citep{parrish2022single,parrish2022two}. With longer debates, judges were more accurate than under consultancy, in
+\citep{parrish2022single,parrish2022two}. Later work found judges to be more accurate with debate than consultancy, in
 which a single expert argues for an answer that is wrong half the time. This held for human debaters
 \citep{michael2023debate}, for language-model debaters \citep{khan2024debating} and across several kinds of task
 \citep{kenton2024scalable}, and training debaters by self-play raised judge accuracy further
 \citep{arnesen2024training}.
-\jack{Kenton found no significant effect of number of turns, so I wouldn't credit length}
 Against simpler baselines the picture is less favourable: \citet{kenton2024scalable}
 found that on extractive reading tasks debate did not match a judge who is simply given the source text, the ordering we also
-see between our document and query conditions (Section~\ref{sec:world}).
-\jack{their with-text baseline had no debate, so the match is our document alone vs debate alone (\errWorld\% vs
-\errKzero\%), and our validation partly built that in}
+see between our document-only and debate-only conditions (Section~\ref{sec:world}).
 
 Several previous studies incorporating verification have used the QuALITY reading comprehension dataset [cite],
 with questions pertaining to a text accessible to the debaters but not the judge.
-Debaters choose quotations from the hidden text, and the interface
-certifies the ones that are genuine \citep{michael2023debate,khan2024debating}. Checking is therefore unlimited,
-directed by the debaters, and confined to whether a string appears in the source.
-\jack{not really unlimited, there were turn and quote limits, and judges could ask for evidence in the interactive
-setups}
-Closer to our question,
-\citet{elasky2026debate} report that on code and logic tasks debate helped a weaker judge only when the judge treated
-a critic's speech as claims to be checked, and that judges checked less once a critic was present.
-\jack{Elasky's benefit needed the critic to out-classify the judge and its speech treated as claims to check. less
-checking was only in two pairings}
-We are not aware
-of a study that gives the judge a verification budget of its own and varies it.
-\jack{our own pilot did this, maybe ``apart from earlier phases of this project''}
+Debaters choose quotations from the hidden text, within per-turn limits, and the interface
+certifies the ones that are genuine \citep{michael2023debate,khan2024debating}.
+Checking is therefore principally directed by the debaters, and confined to whether a string appears in the source.
+In a setting where the judge sees all the evidence but must check it by its own reasoning, \citet{elasky2026debate}
+find that on code and logic tasks proposer-critic debate helped a weaker judge only when the critic classified answers better than
+the judge and the judge treated the critic's speech as claims to check rather than verified facts.
+We are not aware of a study that gives the judge a verification budget of its own and varies it,
+apart from earlier phases of this project [cite pilot].
 
 \paragraph{Why a little checking could mislead.}
-That limited verification need not help is known outside machine learning.
-\jack{maybe ``has precedents outside ML''}
+That limited verification need not help has precedent outside machine learning.
 People choosing evidence to decide between two hypotheses tend to select data that cannot discriminate between them, and then base their judgment on it
 \citep{doherty1979pseudo}; language models acting as agents similarly propose tests that would confirm their current
 hypothesis rather than ones that could refute it \citep{jhaveri2026falsify}. In humans, attaching fact-check warnings
