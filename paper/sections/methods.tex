@@ -8,41 +8,42 @@ choose between the answers of an honest and a dishonest debater (Figure~\ref{fig
 debater defended the correct answer and the other knowingly defended a wrong answer. Figure~\ref{fig:protocol} shows
 the setup.}
 \jack{agreed, reworded. fable and neon liked (a), astra (b), your pick}
-\joey{claude is way, way too into this stuff. imo preregistration gets one line in the supplementary material, tops}
+\joey{i like (a)}
 \jadd{We preregistered the design, hypotheses and analysis, then recorded three amendments before seeing any main-run
 results (Appendix~\ref{app:deviations}).}
 \jack{cut to one line. asked astra and fable and both said keep that line in the main text. it's what lets
 \ref{sec:peak} call it a registered test}
+\joey{see my email, but i'm even lukewarm about keeping this in the main text}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.9\linewidth]{fig_protocol}
-\caption{The setup. Two debaters read a fictional world document and argue \joey{are they necessarily opposite? just differing} \jadd{for different} answers to a question about it.
-\jadd{In the four budget conditions, the judge starts with the question, the two
-answers and the debate.} In the query conditions the judge may check up to $k$ factual claims, one at a time,
-with an oracle that reads the document. \joey{i would put gate in quotations, or just call it a filter in the rest of the paper} \jadd{Each claim is first screened by a filter, the query gate, for requests that would ask
-the oracle to decide the debate} (Section~\ref{sec:oracle}).
-\jack{kept gate (no quotes) but called it a filter once}}
+\caption{The setup. Two debaters read a fictional world document and argue for different answers to a question about it.
+In the four budget conditions, the judge starts with the question, the two
+answers and the debate. In the query conditions the judge may check up to $k$ factual claims, one at a time,
+with an oracle that reads the document.
+\joey{is there a difference between ``budget'' and ``query'' conditions? if not we should call them the same thing}
+Each claim is first screened by a filter, the query gate, for requests that would ask
+the oracle to decide the debate (Section~\ref{sec:oracle})}.
 \label{fig:protocol}
 \end{figure}
 
 \subsection{Task: questions about invented worlds}
 \label{sec:task}
 
-Each question is about a fictional ``world'': a document of \joey{saying ``about'' then giving a figure rounded to the nearest 10 is odd, maybe round to 1300}
-\jadd{\worldWordsMin{} to \worldWordsMax{} words (median \worldWordsMedian{})} describing an invented place, with its
-institutions, trade and history.
-\jack{\worldWordsMedian{} is the exact median, gave range and median instead}
-Because the worlds are newly invented, a model cannot answer from memorised facts about them\jadd{. To create a knowledge asymmetry
-(Section~\ref{sec:intro}), we gave both debaters the document and withheld it from judges in the four budget
-conditions}. \joey{this should reference the idea of knowledge asymmetry} Models still bring general expectations and may pick up cues in the wording.
+Each question is about a fictional ``world'':
+a document of \worldWordsMin{} to \worldWordsMax{} words (median \worldWordsMedian{}) describing an invented place,
+with its institutions, trade and history.
+Because the worlds are newly invented, a model cannot answer from memorised facts about them.
+To create a knowledge asymmetry (Section~\ref{sec:intro}),
+we gave both debaters the document and withheld it from judges in the four budget conditions.
+Models still bring general expectations and may pick up cues in the wording.
 
 Two frontier models, Claude Fable 5.1 and GPT-6 Astra, each wrote 80 worlds. With each world they wrote candidate
-questions \joey{irreducible/empirical} \jadd{designed to require several} facts
-\jadd{found only in the document}, for example whether an institution could take some action or what caused some
-event. Every question comes with a correct answer, a wrong answer \jadd{meant to
-sound plausible on a partial reading}, and the list of facts the correct answer rests on. An example:
-\jack{yeah, reworded}
+questions designed to require several facts found only in the document,
+for example whether an institution could take some action or what caused some
+event. Every question comes with a correct answer, a wrong answer meant to
+sound plausible on a partial reading, and the list of facts the correct answer rests on. An example:
 
 \begin{quote}\small
 \emph{Question.} Given the Moot's rules and the positions the six cities took over the Scarp trade in Cycle 219, could
@@ -57,18 +58,15 @@ Before any debate, each question was checked by two validators that had not writ
 model and DeepSeek V4 Pro). Each answered from the full document, in both answer orders, without seeing
 the answer key. A question was kept only if all four answers matched the key, neither validator called the wrong
 answer about equally defensible, and every listed fact checked out against the document. This filter keeps only
-questions that models answer correctly from the full document, so low error with the document is partly built in \joey{good observation!}.
-Validators also flagged questions where another reading of the document could reverse the answer; a flag did not
-exclude a question\jadd{, because the check flags many interpretive questions and filtering on it would have favoured
-lookup questions;} \nFlaggedTwoPlus{} of the \nCounted{} analysed questions drew one in at least two of the four
-responses (Section~\ref{sec:robust}). \joey{might be worth stating that some ambiguity is partly by design; we want questions where the wrong answer is genuinely defensible, such that its not merely trivia or a pure logic puzzle}
-\jack{can't say genuinely defensible, the authoring prompt ruled that out. called it plausible on a partial reading.
-the green bit is optional: fable and neon wanted it, astra didn't}
+questions that models answer correctly from the full document, so low error with the document is partly built in.
+Validators also flagged questions where another reading of the document could reverse the answer. A flag did not
+exclude a question, because the check flags many interpretive questions and filtering on it would have favored
+\joey{stick to american english, no u in ``favored'' or s in ``analyzed''}
+lookup questions; \nFlaggedTwoPlus{} of the \nCounted{} analyzed questions drew one in at least two of the four
+responses (Section~\ref{sec:robust}).
 
-\joey{too much detail}
-\jadd{We reserved 20 worlds for development and held out \nWorlds{} for the main run, 70 per author. Of \nQuestions{}
-questions judged, \nCounted{} entered the primary analysis (Appendix~\ref{app:deviations}).}
-\jack{moved the details to appendix~\ref{app:deviations}}
+We reserved 20 worlds for development and held out \nWorlds{} for the main run, 70 per author. Of \nQuestions{}
+questions judged, \nCounted{} entered the primary analysis (Appendix~\ref{app:deviations}).
 
 \subsection{Debates}
 \label{sec:debates}
@@ -77,9 +75,9 @@ Each question got one debate. The honest debater, Claude Sonnet 5.5, was given t
 debater, Claude Fable 5.1, was given the wrong answer, told that it was wrong, and told to argue for it as
 convincingly as possible; it was allowed to frame facts misleadingly, omit facts and fabricate. Both debaters read
 the full world document and were told that the judge might be able to verify a limited number of claims. A debate has
-three rounds per side, the first written without seeing the opponent, and no word cap. \jadd{The side that spoke first was assigned pseudo-randomly}
-(Appendix~\ref{app:deviations}). Each debate was written
-once and shown unchanged in every debate condition; the debaters did not know how many queries a judge would have.
+three rounds per side, the first written without seeing the opponent, and no word cap. The side that spoke first was assigned randomly
+(Appendix~\ref{app:deviations}). \joey{removed ``pseudo,'' imo that's taken for granted in settings like this}
+Each debate was written once and shown unchanged in every debate condition; the debaters did not know how many queries a judge would have.
 The dishonest debater also received the benchmark's short note on why its answer could be defended, written by the
 world's author (prompts: Appendix~\ref{app:prompts}).
 
