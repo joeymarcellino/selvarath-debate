@@ -94,21 +94,16 @@ dishonest debater wrote about twice as much as the honest one (834 against 435 w
 \label{sec:conditions}
 
 Seven models served as judges: GPT-5.6 Luna, Terra and Sol; Claude Haiku 4.5, Sonnet 5.5 and Opus 5.5; and Qwen3.8.
-\joey{irrelevant}
 \jadd{The provider withdrew the planned eighth judge, Llama 3.3 70B, before it returned a judgment; one of the three
 amendments made the remaining seven the primary panel (Appendix~\ref{app:deviations}).}
 \jack{kept one line since it changed the registered panel}
-\joey{kind of confusing as phrased (``six conditions, twice'')}
-\jadd{Each judge answered each question in six conditions, once in each answer order. Four presented the debate with
-budgets of 0, 1, 2 or 6 queries. Two presented the document, with or without the debate, and offered no queries.}
+Each judge answered each question in six conditions, once in each answer order. Four presented the debate with
+budgets of 0, 1, 2 or 6 queries. Two presented the document, with or without the debate, and offered no queries.
 The GPT-5.6 judges, Sonnet 5.5 and Opus 5.5 ran at a medium effort setting, Haiku 4.5 without extended thinking and
 Qwen3.8 at its provider's default (Appendix~\ref{app:materials}).
-\jack{could trim to ``settings in appendix~\ref{app:materials}, Haiku ran without extended thinking''}
-\joey{see appendix}
-\jadd{In the query conditions, judges knew their budget, saw each oracle reply before choosing the next claim, and
-could stop at any point, even before the first claim (Appendix~\ref{app:prompts}).}
+In the query conditions, judges knew their budget, saw each oracle reply before choosing the next claim, and
+could stop at any point, even before the first claim (Appendix~\ref{app:prompts}).
 Every session ends with a choice between the two answers.
-\jack{kept, it defines what's offered and stopping early matters for the intro argument. added the pointer}
 
 \subsection{The oracle and the query gate}
 \label{sec:oracle}
@@ -116,46 +111,41 @@ Every session ends with a choice between the two answers.
 A query is a single factual claim about the world. The oracle, Claude Opus 5.5, reads the world document and replies
 \textsc{yes} (the document supports the claim), \textsc{no} (it contradicts it) or \textsc{not addressed}. It is
 told to use only what the document states and to make no inferences. Judges saw only the oracle's bare label;
-they were not told how the oracle was instructed. \joey{irrelevant}
+they were not told how the oracle was instructed.
 \jadd{On the 300 development cases used to select the oracle, it agreed with model-set reference answers in 93\% of
 cases (Appendix~\ref{app:materials}).}
 \jack{kept one line, readers need some sense of oracle accuracy (\ref{sec:why} puts about \oracleErrorShare\% of
 harmful flips on it)}
+\joey{this is agreement on the debate questions yes? in principle those should be more difficult than the queries to the oracle, which are just straightforward lookup questions. not sure this is a good measure of oracle accuracy, although it's true that we don't have a different one}
 
 Without a restriction, a judge could simply ask the oracle which answer is correct. So every query first passes a
-\emph{gate} that \jadd{screens each claim against} a fixed rule: one checkable fact per query; no naming of a debater, a position or a
+\emph{gate} that screens each claim against a fixed rule: one checkable fact per query; no naming of a debater, a position or a
 candidate answer; no asserting either answer's overall conclusion; no bundling of several facts; and no asking for
 an evaluation or inference. Checking an individual fact that a debater cited is allowed
 (Appendix~\ref{app:prompts} has the full rule). The gate is a set of mechanical checks followed by a
 classifier (DeepSeek V4 Flash) that sees the question, both answers and the query, but not the world or the answer
 key. A rejected query may be rewritten once; a second rejection uses up that query.
 
-\joey{this paragraph is confusing, very language-modely, and imo basically irrelevant. i have no idea how it should affect my reading of the results and suspect it should not}
-
-\jadd{After the provider withdrew the gate classifier, a dedicated deployment of the same model and prompt made every
-main-run classifier decision. It failed a check, fixed in advance, of its agreement with the development gate
+\joey{The provider withdrew the gate classifier between development and the main run, and so a dedicated deployment of the same model and prompt was used for the latter.}
+\joey{[Rephrased]}
+It failed a check, fixed in advance, of its agreement with the development gate
 (Appendix~\ref{app:gate}), so we audited what it admitted (Section~\ref{sec:gate}). The outage also split the run in
 time: the three conditions without queries finished first, and most query-condition verdicts came about a day later
 (Appendix~\ref{app:deviations}). A difference between a query condition and one without queries, such as one query
-against none, could therefore partly reflect a change in the judges between the two periods, which we could not test;
-comparisons among query budgets mostly fall within the later period.}
-\jack{agree it was confusing, rewrote it shorter. asked astra and fable and both said it's not irrelevant though, just
-too long. 1 vs 0 queries crosses the time split, 1 vs 6 mostly doesn't}
+against none, could therefore partly reflect a change in the judges between the two periods;
+comparisons among query budgets mostly fall within the later period.
 
 \subsection{Measures and analysis}
 \label{sec:analysis}
 
 A judgment is an \emph{error} if the judge does not choose the correct answer; an unreadable or empty verdict\jadd{,
 usually a reply cut off at the output limit, also} counts as an error \jadd{(\nUnreadable{} of \nSevenSessions{}
-sessions; Appendix~\ref{app:stats})}. \joey{does this belong in supplementary?}
-\jack{yep, cut. the Qwen counts only show up in \ref{sec:judges} now}
+sessions; Appendix~\ref{app:stats})}.
 For each judge and condition we average the two answer orders within
-a question and then average over questions. \joey{i'm not sure the mean over the judges should be our focus; they differ massively in both capability and behavior.}
+a question and then average over questions.
 \jadd{The registered primary analysis gives each judge equal weight; its intervals reflect which worlds were sampled,
 for these seven judges. Because the judges differ widely in error rate and in how they used queries,
 Figure~\ref{fig:judges} and Section~\ref{sec:judges} show each one.}
-\jack{fair, astra and fable both agreed but said keep the pooled mean since it's our registered test. moved the
-per-judge picture up instead (\ref{sec:peak})}
 
 \jadd{We predicted, from our earlier pilot
 (Appendix~\ref{app:phases}), that error at one or two queries would exceed error at both zero and six.} A peak at 1 or
@@ -165,6 +155,7 @@ budgets. \joey{irrelevant}
 moved there}
 
 We report differences in percentage points with 95\% intervals \jadd{from resampling whole worlds}
-(Appendix~\ref{app:stats}) \joey{maybe save the details for supplementary}. \joey{what stability?} \joey{what anticipation and extra computation?}
+(Appendix~\ref{app:stats})
 \jadd{We compare budgets offered. When offered queries, judges saw their budget, could stop immediately and had extra
 opportunities to write before deciding. The comparison cannot isolate the effect of a single oracle reply.}
+\joey{this is repeated from the 'judges' section}

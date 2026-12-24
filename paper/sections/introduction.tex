@@ -7,10 +7,8 @@
 The goal of the \emph{scalable oversight} agenda in AI safety is to develop protocols by which powerful,
 untrusted AIs can be effectively supervised by weaker, trusted systems (which might include both humans and AIs).
 One such proposed protocol is \emph{Debate} [cite], where two untrusted debaters each attempt to convince a trusted judge that their respective answer to some question is correct.
-Under idealized assumptions, in all Nash equilibria both debaters try to tell the truth [cite],
-\jack{theory says honest wins under ideal assumptions, not that both should tell the truth}
-\joey{changed to Nash equilibrium rather than optimal, which is direct quote from the original Irving paper}
-making debate valuable both during training as a means of incentivizing honesty [cite] and during inference as a check on untrusted outputs [cite].
+Under idealized assumptions, the hope is that in all Nash equilibria both debaters try to tell the truth [cite],
+which would make debate valuable both during training as a means of incentivizing honesty [cite] and during inference as a check on untrusted outputs [cite].
 
 The relevant cases for scalable oversight are those where the debaters are more powerful than the judge, but this asymmetry can take multiple forms.
 One is a \emph{capability} asymmetry, where the debaters are more computationally powerful, or more capable according to some metric.

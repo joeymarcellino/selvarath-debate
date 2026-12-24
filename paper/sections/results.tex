@@ -2,7 +2,7 @@
 \label{sec:results}
 
 The main run produced 1,070 debates and every planned judgment from the seven judges. Rates are for the \nCounted{}
-analysed questions, averaged over the seven judges unless a judge is named.
+analyzed questions, averaged over the seven judges unless a judge is named.
 
 \subsection{Pooled error was higher with one query offered; with six it was close to the no-query level}
 \label{sec:peak}
@@ -15,6 +15,9 @@ differences between conditions are paired and more precise than overlapping bars
 Error was slightly higher with one query offered than with none; with six it was close to the no-query rate. The budgets are evenly spaced on the axis; 3 to 5 queries were not tested.}
 \label{fig:arms}
 \end{figure}
+
+\joey{unsure about this subsection. i still feel like average error should not be the focus}
+\joey{also the full-sentence subsection titles feel a little language-modely}
 
 With no queries, judge error was \errKzero\% (Figure~\ref{fig:arms}; all rates and differences are in Table~\ref{tab:arms}, Appendix~\ref{app:stats}). With one query offered it
 was \errKone\%, with two \errKtwo\%, and with six \errKsix\%, close to the no-query rate. \jadd{Six of the seven
@@ -67,7 +70,7 @@ has no finite upper limit, so only its lower part is drawn; see Appendix~\ref{ap
 \label{fig:judges}
 \end{figure}
 
-Error was concentrated in one judge. Without queries, Claude Haiku 4.5 erred \errHaikuKzero\% of the time; the other
+\joey{Absolute} error was concentrated in one judge. Without queries, Claude Haiku 4.5 erred \errHaikuKzero\% of the time; the other
 six judges erred between \errOthersKzeroLo\% and \errOthersKzeroHi\% (Figure~\ref{fig:judges}). Because judges count
 equally, Haiku supplies about \haikuErrShare\% of the pooled error rate.
 
@@ -84,6 +87,7 @@ no-query level, and Haiku, Qwen3.8 and Sonnet 5.5 below theirs. \jadd{Two of the
 no-query replies cut off and scored as errors, against \qwenCutSix{} with six queries, over all \nQuestions{}
 questions (Appendix~\ref{app:stats}). Haiku ran without extended thinking in a format that asks for the verdict first,
 so each query step also gave it room to write before its verdict, which we cannot separate from verification.}
+\joey{not clear to me how this choice of settings for Haiku would cause errors, can you give an example?}
 
 \jadd{Without the three Claude judges the rise from none to one is still supported (\ncRise{}
 points), the decline from one to six is smaller (\ncFall{} points), and the joint test for a peak does not pass its
@@ -125,6 +129,8 @@ rule would do.}
 
 \subsection{What judges wrote in the cases that went wrong (exploratory)}
 \label{sec:why}
+
+\joey{imo we don't need the exploratory label or the hedging, beyond the caveats we list at the end of the section (reasoning might be unfaithful, etc)}
 
 \jadd{We designed this analysis after seeing the results, so it can suggest explanations but not
 test them.} Appendix~\ref{app:why} has the figure, the method and its limits.
