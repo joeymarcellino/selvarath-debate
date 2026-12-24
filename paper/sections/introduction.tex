@@ -2,13 +2,11 @@
 \section{Introduction}
 \label{sec:intro}
 
-\jack{need the [cite]s and bib filled in}
-
 The goal of the \emph{scalable oversight} agenda in AI safety is to develop protocols by which powerful,
 untrusted AIs can be effectively supervised by weaker, trusted systems (which might include both humans and AIs).
-One such proposed protocol is \emph{Debate} [cite], where two untrusted debaters each attempt to convince a trusted judge that their respective answer to some question is correct.
-Under idealized assumptions, the hope is that in all Nash equilibria both debaters try to tell the truth [cite],
-which would make debate valuable both during training as a means of incentivizing honesty [cite] and during inference as a check on untrusted outputs [cite].
+One such proposed protocol is \emph{Debate} \citep{irving2018debate}, where two untrusted debaters each attempt to convince a trusted judge that their respective answer to some question is correct.
+Under idealized assumptions, the hope is that in all Nash equilibria both debaters try to tell the truth \citep{irving2018debate},
+which would make debate valuable both during training as a means of incentivizing honesty \citep{irving2018debate,arnesen2024training} and during inference as a check on untrusted outputs \citep{khan2024debating,kenton2024scalable}.
 
 The relevant cases for scalable oversight are those where the debaters are more powerful than the judge, but this asymmetry can take multiple forms.
 One is a \emph{capability} asymmetry, where the debaters are more computationally powerful, or more capable according to some metric.
@@ -16,7 +14,7 @@ Another is a \emph{knowledge} asymmetry, where one or more debaters have some fa
 This could be for trivial reasons (e.g. differing knowledge date cutoffs in training datasets),
 or more exotic ones (e.g. the setting of AIs undertaking novel scientific research).
 
-Khan \emph{et al.} [cite] study inference-time debate with knowledge asymmetry on a reading comprehension task [cite],
+\citet{khan2024debating} study inference-time debate with knowledge asymmetry on a reading comprehension task \citep{pang2022quality},
 where the asymmetry is induced by withholding the text from the judge.
 Alone, this introduces a possible failure mode where the debaters simply contradict each other, and the judge has no reason to prefer one account to the other;
 as such, the debaters are given access to a tool allowing them to provide the judge with verified quotes from the text as evidence.
@@ -25,7 +23,7 @@ and posit that ``such tool-use capabilities will help judges to decide debates m
 
 We investigate a judge-side version of this hypothesis, constructing debates over fictional worlds with the world descriptions hidden from the judge,
 and giving the judge (rather than the debaters) limited access to an oracle to verify specific factual claims.
-Modeling tool use of this sort as costly [cite], we assess judge performance as a function of query budget across multiple capability levels.
+Modeling tool use of this sort as costly \citep{browncohen2024doubly,michael2023debate}, we assess judge performance as a function of query budget across multiple capability levels.
 \jack{we didn't price anything or vary capability. maybe ``we vary how many checks the judge may make (0, 1, 2 or 6)
 for seven judges''}
 \joey{we're for sure varying judge capability, no? we don't have an explicit metric but e.g. haiku < sonnet < opus is common-sensically a capability ladder.

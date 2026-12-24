@@ -18,7 +18,7 @@ The guarantees also assume debaters that play well. A bounded honest
 debater can lose to a flawed argument if the flaw is sufficiently difficult to locate
 (the so-called ``obfuscated arguments'' tactic) \citep{barnes2020obfuscated}, a problem that
 later protocols address under further assumptions \citep{browncohen2025prover}.
-Our experiment keeps the setting of a small verification budget, but following previous empirical work [cite] we do not
+Our experiment keeps the setting of a small verification budget, but following previous empirical work \citep{michael2023debate,khan2024debating,kenton2024scalable} we do not
 enforce any particular structure with respect to the claims,
 and deviate from previous work by allowing the judge to choose what to verify.
 
@@ -33,16 +33,16 @@ Against simpler baselines the picture is less favourable: \citet{kenton2024scala
 found that on extractive reading tasks debate did not match a judge who is simply given the source text, the ordering we also
 see between our document-only and debate-only conditions (Section~\ref{sec:world}).
 
-Several previous studies incorporating verification have used the QuALITY reading comprehension dataset [cite],
+Several previous studies incorporating verification have used the QuALITY reading comprehension dataset \citep{pang2022quality},
 with questions pertaining to a text accessible to the debaters but not the judge.
 Debaters choose quotations from the hidden text, within per-turn limits, and the interface
 certifies the ones that are genuine \citep{michael2023debate,khan2024debating}.
 Checking is therefore principally directed by the debaters, and confined to whether a string appears in the source.
 In a setting where the judge sees all the evidence but must check it by its own reasoning, \citet{elasky2026debate}
 find that on code and logic tasks proposer-critic debate helped a weaker judge only when the critic classified answers better than
-the judge and the judge treated the critic's speech as ``claims to check rather than testimony to summarize.''
+the judge and the judge treated the critic's speech as ``claims to verify rather than testimony to summarize.''
 We are not aware of a study that gives the judge a verification budget of its own and varies it,
-apart from earlier phases of this project [cite pilot].
+apart from earlier phases of this project \citep{marcellino2026limited}.
 
 \paragraph{Why a little checking could mislead.}
 That limited verification need not help has precedent outside machine learning.
@@ -52,8 +52,7 @@ language models acting as agents similarly proposed tests that would confirm the
 hypothesis rather than ones that could refute it \citep{jhaveri2026falsify}. In humans, attaching fact-check warnings
 to some false headlines raised belief in the false headlines left unmarked \citep{pennycook2020implied}. Language
 models can be led to false conclusions by a selection of true statements \citep{hu2026lying},
-and can be distracted by the addition of irrelevant or inconclusive context [cite];
-\jack{say what Jhaveri's task was. Hu et al. is multi-agent so scope it. Shi et al. 2023 works for this [cite]. worth
-double checking the 2026 refs}
+and can be distracted by the addition of irrelevant or inconclusive context \citep{shi2023distracted,cuconasu2024noise};
+\jack{Hu et al. is multi-agent so scope it}
 \joey{the claim about Hu is true as stated, not sure it needs qualification}
 our observations in Section~\ref{sec:why} are consistent with this pattern.
