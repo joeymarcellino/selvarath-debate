@@ -5,11 +5,12 @@
 Debate was proposed as a way for a weak judge to oversee stronger systems: two models argue for differing answers and
 the judge only has to decide who argued better \citep{irving2018debate}. With optimal debaters, a polynomial-time
 judge can in this way decide any problem in PSPACE. Much of the related theory concerns how little the judge needs
-to check. A verifier can decide such a debate after reading a constant number of bits of it
+to check.\footnote{\jadd{For PSPACE/poly, \citet{browncohen2026dqc} show that logarithmically many bit queries
+to the input and debate transcript suffice and can be necessary.}}
+A verifier can decide such a debate after reading a constant number of bits of it
 \citep{condon1995pcds}. \citet{browncohen2024doubly} give protocols in which the verifier makes a constant number of
-queries to an oracle standing for human judgment. \jadd{For PSPACE/poly,} \citet{browncohen2026dqc} show that
-\jadd{logarithmically many bit queries to the input and debate transcript suffice and can be necessary.
-Our judges check factual claims against a hidden document. In the theoretical results the protocol determines
+queries to an oracle standing for human judgment.
+\jadd{Our judges check factual claims against a hidden document. In the theoretical results the protocol determines
 what gets checked, either through the debaters' moves or by random choice.}
 The guarantees also assume debaters that play well. A bounded honest
 debater can lose to a flawed argument if the flaw is sufficiently difficult to locate
