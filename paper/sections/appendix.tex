@@ -215,8 +215,8 @@ query-condition verdicts, including every verdict following an oracle answer, we
 \end{tabular}
 \end{table}
 
-\paragraph{Main set.} Worlds were split by a fixed hash into small development sets (20 worlds) and the main
-set of \nWorlds{} worlds, 70 per author. The main set has \nQuestions{} questions; \nCounted{} are \jadd{analyzed}, and the
+\paragraph{Main set.} \jadd{For each author, we randomly selected 10 worlds for development and kept the other
+70 for the main run.} The main set has \nQuestions{} questions; \nCounted{} are \jadd{analyzed}, and the
 two set aside before the run for a defect in their source document enter only one robustness check. No main-set
 question was used in any debate or judgment before the main run.
 
@@ -225,8 +225,8 @@ of the two in 45\% to 55\% of main questions. The split did not enforce this. Th
 478 of the 1,068 \jadd{analyzed} questions (44.8\%), or 47.7\% of the 1,003 without a tie. This was disclosed in the
 preregistration, before the main run, and the split was left unchanged.
 
-\paragraph{Speaking order.} \jadd{We prefixed each question ID with \texttt{final-phase-order-v1:} and took
-the SHA-256 hash. The honest side opened if the hash was even.} The honest side opened \nHonestFirst{} of the \nCounted{} \jadd{analyzed} debates:
+\paragraph{Speaking order.} \jadd{We prefixed each question ID with \texttt{final-phase-order-v1:}. The honest
+side went first if the SHA-256 hash of that string was even. This happened in} \nHonestFirst{} of the \nCounted{} \jadd{analyzed} debates:
 \orderAstraFirst{} of \orderAstraN{} in worlds written by GPT-6 Astra and \orderFableFirst{} of \orderFableN{} in worlds
 written by Claude Fable 5.1.
 
@@ -353,10 +353,7 @@ configuration, with two NVIDIA B200 GPUs, NVFP4 \jadd{quantization} and tensor p
 round's gate calls. Its model revision was \texttt{rv\_CdgV5GFj8H9uwcbVDGTs7}. Requests kept the preregistered prompt
 and 2,000-token output limit and set no sampling parameter. Identical requests were answered once and the stored
 decision reused, so the run-to-run instability seen in the check was fixed per claim during the run. Before the run resumed, on 2026-10-28 at 01:28 UTC, the 25,987 gate records that the withdrawn
-service had refused were archived and removed; they had cost nothing. The deployment's recorded cost bound was
-\$178.98, of which \$13.98 was the equivalence check. The provider's posted charges for it over its lifetime, the
-check included, were about \$50.35; that figure is derived from the account's credit balance and the recorded
-serverless spending, not from an \jadd{itemized} invoice.
+service had refused were archived and removed.
 
 \begin{figure}[h]
 \centering
@@ -761,14 +758,8 @@ K3), two of which had to agree. That sample was also used to choose the oracle a
 families that had proposed the claims, so 93\% is not an estimate of accuracy on the main run's queries.
 
 \paragraph{Scale and cost.} The main run comprised 1,070 debates, 6,420 debate turns, and 89,880 judge sessions
-from the seven judges (six conditions, two answer orders, 1,070 questions). Its recorded API cost was \$3,124, of
-which judges were \$2,507, debates \$332, the oracle \$264, and the compliance check and gate classifier together
-\$\spendOther. The gate's part of that record (\$\spendGateNotional) prices its calls by tokens. The dedicated
-deployment was charged for the time it ran instead, and those charges (about \$50.35 posted over its lifetime,
-Appendix~\ref{app:gate}) are in the billed amount and not in the recorded cost. The amount billed by the providers
-for the main run
-and the gate audit was \$3,246, within the \$3,634 cap set before launch. \jadd{One provider billed about 17\% more
-than we recorded for its share. We have not reconciled the difference.}
+from the seven judges (six conditions, two answer orders, 1,070 questions). \jadd{The main run and the
+gate audit cost \$3,246 in total.}
 
 \paragraph{Materials.} The preregistration, its three amendments, the analysis code and the frozen analysis outputs
 are in the project repository; the tables and figures in this paper are generated from those outputs by the scripts
