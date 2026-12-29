@@ -1,5 +1,5 @@
 % Final report: limited verification in AI debate.
-% Build: latexmk -pdf main.tex   (run scripts/build_generated.py and scripts/make_figures.py first if data changed)
+% Build both copies from this directory with latexmk -pdf main.tex clean.tex
 \documentclass{article}
 
 % NeurIPS style if the official file is present in this folder; otherwise a plain layout with the same text block.
@@ -24,10 +24,16 @@
 \graphicspath{{figures/}}
 \input{generated/numbers}
 
-% Green text marks revisions to the December 24 draft.
-\definecolor{jackgreen}{RGB}{0,123,56}
-\DeclareRobustCommand{\jadd}[1]{{\hypersetup{linkcolor=jackgreen,citecolor=jackgreen}\color{jackgreen}#1}}
-\pdfstringdefDisableCommands{\def\jadd#1{#1}}
+% The reading copy uses the same sections and skips review markup.
+\hypersetup{pdftitle={Does limited judge-directed verification help AI debate judges?}}
+\ifdefined\cleanpaper
+  \hypersetup{pdfsubject={Reading copy, December 29}}
+  \newcommand{\jadd}[1]{#1}
+  \newcommand{\reviewanchor}[1]{}
+\else
+  \hypersetup{pdfsubject={Green review copy, changes since December 24}}
+  \input{review-notes}
+\fi
 \newcommand{\pp}{points}
 
 \title{Does limited judge-directed verification help AI debate judges?}

@@ -1,0 +1,56 @@
+% Change markup for the December 24 draft.
+\definecolor{jackgreen}{RGB}{0,123,56}
+\definecolor{noteink}{RGB}{0,103,49}
+\DeclareRobustCommand{\jadd}[1]{{\hypersetup{linkcolor=jackgreen,citecolor=jackgreen}\color{jackgreen}#1}}
+\pdfstringdefDisableCommands{\def\jadd#1{#1}}
+
+% Anchor each note to a passage or float without taking up space in the text.
+% At shipout pdfLaTeX knows the final page and y coordinate of a floating figure or table.
+% Store both as a label for the next pass. hyperref supplies the numeric reference commands.
+\makeatletter
+\newcommand{\reviewanchor}[1]{%
+  \pdfsavepos
+  \write\@auxout{\string\newlabel{review:#1}{{\the\pdflastypos}{\thepage}{}{}{}}}%
+}
+% Keep the whole note on the page even when its anchor moves near a page break.
+\newsavebox{\reviewbox}
+% Arguments are the anchor name, upward offset, and note text.
+\newcommand{\reviewnote}[3]{%
+  \ifnum\value{page}=\getpagerefnumber{review:#1}\relax
+    \sbox{\reviewbox}{\parbox[t]{77bp}{%
+      \color{noteink}\sffamily\fontsize{8.8bp}{10.6bp}\selectfont
+      \raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\emergencystretch=1em
+      \noindent\rule{15bp}{0.85bp}\par\vspace{2.2bp}\noindent[#3]\par}}%
+    \dimen@=\dimexpr\getrefnumber{review:#1}sp-\paperheight+#2\relax
+    \@tempdima=\dimexpr-\paperheight+54bp+\ht\reviewbox+\dp\reviewbox\relax
+    \ifdim\dimen@<\@tempdima \dimen@=\@tempdima\fi
+    \ifdim\dimen@>-66bp \dimen@=-66bp\fi
+    \put(517bp,\the\dimen@){\makebox(0,0)[tl]{\usebox{\reviewbox}}}%
+  \fi
+}
+\makeatother
+
+\AddToHookNext{shipout/foreground}{%
+  \put(108bp,-54bp){\makebox(0,0)[l]{\sffamily\fontsize{9bp}{11bp}\selectfont\color{noteink}%
+    \textbf{green is new since dec 24.} on your sections it's suggested wording. [brackets] are me.}}%
+}
+\AddToHook{shipout/foreground}{%
+  \reviewnote{abstract}{36bp}{%
+    I'd lead with 6/7 getting worse at one, then 118/122 of the drop by six coming from Haiku and Qwen.
+    your call.}%
+  \reviewnote{oracle}{15bp}{%
+    the 300 were individual queries. the 11 where the other models couldn't agree counted against the
+    oracle.}%
+  \reviewnote{figure}{-27bp}{%
+    went with your plot. kept the rates on the right since you can't tell from the left how often they get
+    it wrong to begin with.}%
+  \reviewnote{haiku}{0bp}{%
+    e.g. on the Moot one, say it checks whether war takes all six votes, then how one city voted. that's
+    two steps it's written out before we ask for a verdict. with zero we ask for the verdict first.}%
+  \reviewnote{choice}{12bp}{%
+    say a ``no'' would've killed the argument but a ``yes'' tells you very little. I'd still ask. that's
+    why I'd hedge this bit.}%
+  \reviewnote{materials}{15bp}{%
+    what do we want to put up with the code? worlds and questions, transcripts, verdicts? still need the
+    repo link here.}%
+}

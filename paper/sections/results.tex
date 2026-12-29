@@ -17,6 +17,7 @@ collection. One against six mostly falls within the same period.}
 
 \begin{figure}[!ht]
 \centering
+\reviewanchor{figure}%
 \includegraphics[width=\linewidth]{fig_change_by_judge}
 \caption{\jadd{Change in error from each judge's own no-query rate (a) and absolute mean error rates (b).
 The black line gives each judge equal weight. Its bars are paired 95\% intervals for changes in percentage
@@ -49,7 +50,7 @@ From one query to six, error fell for five of the seven judges. The largest decl
 (\dHaikuOneSix{} \pp) and Qwen3.8's (\dQwenOneSix{} \pp). No other judge moved by more than 0.3 \pp{} in
 either direction.
 
-Haiku ran without extended thinking\jadd{, and we asked for the verdict first. More queries gave it more turns to
+Haiku\reviewanchor{haiku} ran without extended thinking\jadd{, and we asked for the verdict first. More queries gave it more turns to
 write before deciding. That might have helped. We did not check how often the verdict came first or measure
 the benefit of extra writing separately.} Qwen3.8 had \qwenCutZero{} no-query replies cut off and scored as errors, against \qwenCutSix{}
 with six queries, over all \nQuestions{} questions (Appendix~\ref{app:stats}). \jadd{We do not know how Qwen would
