@@ -328,7 +328,12 @@ write("tab_flips.tex", [
 PH = J("earlier_phases.json")["phases"]
 rows = []
 for p in PH:
-    rows.append(f"{p['label']}{' (' + p['label_note'] + ')' if p.get('label_note') else ''}, {p['when']} & "
+    label = p["label"]
+    if p["key"] == "pilot":  # The pilot also had an 8B judge, outside this comparison.
+        label += r", \jadd{70B comparison}"
+    if p.get("label_note"):
+        label += f" ({p['label_note']})"
+    rows.append(f"{label}, {p['when']} & "
                 f"{p['judges']} & {p['debaters']} & {p['questions']} & "
                 f"{p['comparison'].replace('vs. ', 'vs.' + chr(92) + ' ')} & "
                 f"${p['estimate']:+.2f}$ {ci_math(p['lo'], p['hi'])} \\\\")
@@ -338,7 +343,7 @@ rows.append(f"Final phase, October 2026 & the seven judges of this paper & Sonne
             f"{MAIN['questions']['analysed']:,} & 1 query vs.\\ none & ${d10['estimate'] * 100:+.2f}$ "
             f"{ci_math(d10['ci95'][0] * 100, d10['ci95'][1] * 100)} \\\\")
 write("tab_phases.tex", [
-    "\\begin{tabular}{@{}p{0.11\\linewidth}p{0.19\\linewidth}p{0.17\\linewidth}rp{0.13\\linewidth}r@{}}", "\\toprule",
+    "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{0.11\\linewidth}p{0.19\\linewidth}p{0.17\\linewidth}rp{0.13\\linewidth}r@{}}", "\\toprule",
     "Phase & Judges & Debaters & Questions & Comparison & Rise in error \\\\", "\\midrule", *rows, "\\bottomrule",
     "\\end{tabular}"])
 # ------------------------------------------------------------------ gate: equivalence check and audit labels (supplement)
