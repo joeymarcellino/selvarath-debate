@@ -29,8 +29,9 @@
 \newcommand{\joey}[1]{{\color{red}#1}}
 \newcommand{\claude}[1]{{\color{blue}#1}}
 % Jack's markup: \jadd = new text, \jack = Jack's notes; both green, notes in brackets. Cut text is removed.
-\definecolor{jackgreen}{RGB}{0,135,60}
-\DeclareRobustCommand{\jadd}[1]{{\hypersetup{linkcolor=jackgreen}\color{jackgreen}#1}}
+\definecolor{jackgreen}{RGB}{0,123,56}
+\DeclareRobustCommand{\jadd}[1]{{\hypersetup{linkcolor=jackgreen,citecolor=jackgreen}\color{jackgreen}#1}}
+\pdfstringdefDisableCommands{\def\jadd#1{#1}}
 \DeclareRobustCommand{\jack}[1]{{\hypersetup{linkcolor=jackgreen}\color{jackgreen}\sffamily\small [#1]}}
 \newcommand{\ournote}[1]{{\color{orange!70!black}[Open: #1]}}
 \newcommand{\pp}{points}

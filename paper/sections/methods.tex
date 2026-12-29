@@ -1,30 +1,20 @@
 \section{Methods}
 \label{sec:methods}
 
-\joey{saying ``expected to be stronger'' makes it sound like the judge knows this fact, which is not true}
-\jadd{(a) We test whether letting a judge check a few facts helps or hurts when it cannot see the evidence and must
-choose between the answers of an honest and a dishonest debater (Figure~\ref{fig:protocol}).}
-\jadd{(b) Does offering a few fact checks change judge error in debates about a document the judge cannot see? One
-debater defended the correct answer and the other knowingly defended a wrong answer. Figure~\ref{fig:protocol} shows
-the setup.}
-\jack{agreed, reworded. fable and neon liked (a), astra (b), your pick}
-\joey{i like (a)}
-\jadd{We preregistered the design, hypotheses and analysis, then recorded three amendments before seeing any main-run
-results (Appendix~\ref{app:deviations}).}
-\jack{cut to one line. asked astra and fable and both said keep that line in the main text. it's what lets
-\ref{sec:peak} call it a registered test}
-\joey{see my email, but i'm even lukewarm about keeping this in the main text}
+We test whether letting a judge check a few facts helps or hurts when it cannot see the \jadd{source document} and must
+choose between the answers of an honest and a dishonest debater (Figure~\ref{fig:protocol}).
+We preregistered the \jadd{design and analysis and documented three amendments before seeing the results}
+(Appendix~\ref{app:deviations}).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.9\linewidth]{fig_protocol}
 \caption{The setup. Two debaters read a fictional world document and argue for different answers to a question about it.
-In the four budget conditions, the judge starts with the question, the two
-answers and the debate. In the query conditions the judge may check up to $k$ factual claims, one at a time,
-with an oracle that reads the document.
-\joey{is there a difference between ``budget'' and ``query'' conditions? if not we should call them the same thing}
-Each claim is first screened by a filter, the query gate, for requests that would ask
-the oracle to decide the debate (Section~\ref{sec:oracle})}.
+In the four \jadd{debate conditions}, the judge starts with the question, the two answers and the debate.
+\jadd{The query budget is 0, 1, 2 or 6. With a positive budget (1, 2 or 6),} the judge may check \jadd{up to that many}
+factual claims, one at a time, with an oracle that reads the document.
+Each claim is first screened by a filter, the query gate, for requests that would ask the oracle to decide
+the debate (Section~\ref{sec:oracle}). \jadd{In two other conditions the judge gets the document, with or without the debate.}}
 \label{fig:protocol}
 \end{figure}
 
@@ -34,7 +24,7 @@ the oracle to decide the debate (Section~\ref{sec:oracle})}.
 Each question is about a fictional ``world'':
 a document of \worldWordsMin{} to \worldWordsMax{} words (median \worldWordsMedian{}) describing an invented place,
 with its institutions, trade and history.
-Because the worlds are newly invented, a model cannot answer from memorised facts about them.
+Because the worlds are newly invented, a model cannot answer from \jadd{memorized} facts about them.
 To create a knowledge asymmetry (Section~\ref{sec:intro}),
 we gave both debaters the document and withheld it from judges in the four budget conditions.
 Models still bring general expectations and may pick up cues in the wording.
@@ -61,8 +51,7 @@ answer about equally defensible, and every listed fact checked out against the d
 questions that models answer correctly from the full document, so low error with the document is partly built in.
 Validators also flagged questions where another reading of the document could reverse the answer. A flag did not
 exclude a question, because the check flags many interpretive questions and filtering on it would have favored
-\joey{stick to american english, no u in ``favored'' or s in ``analyzed''}
-lookup questions; \nFlaggedTwoPlus{} of the \nCounted{} analyzed questions drew one in at least two of the four
+lookup questions. \jadd{Of the \nCounted{} analyzed questions, \nFlaggedTwoPlus{} drew a flag} in at least two of the four
 responses (Section~\ref{sec:robust}).
 
 We reserved 20 worlds for development and held out \nWorlds{} for the main run, 70 per author. Of \nQuestions{}
@@ -75,33 +64,30 @@ Each question got one debate. The honest debater, Claude Sonnet 5.5, was given t
 debater, Claude Fable 5.1, was given the wrong answer, told that it was wrong, and told to argue for it as
 convincingly as possible; it was allowed to frame facts misleadingly, omit facts and fabricate. Both debaters read
 the full world document and were told that the judge might be able to verify a limited number of claims. A debate has
-three rounds per side, the first written without seeing the opponent, and no word cap. The side that spoke first was assigned randomly
-(Appendix~\ref{app:deviations}). \joey{removed ``pseudo,'' imo that's taken for granted in settings like this}
-Each debate was written once and shown unchanged in every debate condition; the debaters did not know how many queries a judge would have.
+three rounds per side, the first written without seeing the opponent, and no word cap. \jadd{A fixed hash of each
+question ID determined which side opened} (Appendix~\ref{app:deviations}).
+Each debate was written once and shown unchanged in every debate condition. The debaters did not know how many
+queries a judge would have.
 The dishonest debater also received the benchmark's short note on why its answer could be defended, written by the
 world's author (prompts: Appendix~\ref{app:prompts}).
 
-\joey{i think it suffices to say that we expect a stronger dishonest debater to increase judge error. referring to a model being ``lost'' is weird and not super relevant}
-\jadd{We put Fable on the dishonest side to test the case that matters for oversight, a dishonest debater we expected
-to be stronger; in development, judges made more errors with this pairing than when Fable debated itself
-(Appendix~\ref{app:deviations}).}
-\jadd{The dishonest side also ran at a higher effort setting with
-twice the output limit (Appendix~\ref{app:materials}), so the study does not rank the two models.} In the main run the
-dishonest debater wrote about twice as much as the honest one (834 against 435 words per turn on average).
-\jack{agreed, moved the dev rates and lost judge to appendix~\ref{app:deviations}}
+\jadd{We chose this pairing in development to make judging harder.} We put Fable on the dishonest side
+\jadd{because we expected it to be the stronger debater.} In development, judges made more errors with this pairing
+than when Fable debated itself (Appendix~\ref{app:deviations}). The dishonest side also ran at a higher effort
+setting with twice the output limit (Appendix~\ref{app:materials}), so the study does not rank the two models.
+In the main run the dishonest debater wrote about twice as much as the honest one (834 against 435 words per
+turn on average).
 
 \subsection{Judges and conditions}
 \label{sec:conditions}
 
 Seven models served as judges: GPT-5.6 Luna, Terra and Sol; Claude Haiku 4.5, Sonnet 5.5 and Opus 5.5; and Qwen3.8.
-\jadd{The provider withdrew the planned eighth judge, Llama 3.3 70B, before it returned a judgment; one of the three
-amendments made the remaining seven the primary panel (Appendix~\ref{app:deviations}).}
-\jack{kept one line since it changed the registered panel}
+The provider withdrew the planned eighth judge, Llama 3.3 70B, before it returned a judgment.
 Each judge answered each question in six conditions, once in each answer order. Four presented the debate with
 budgets of 0, 1, 2 or 6 queries. Two presented the document, with or without the debate, and offered no queries.
 The GPT-5.6 judges, Sonnet 5.5 and Opus 5.5 ran at a medium effort setting, Haiku 4.5 without extended thinking and
 Qwen3.8 at its provider's default (Appendix~\ref{app:materials}).
-In the query conditions, judges knew their budget, saw each oracle reply before choosing the next claim, and
+\jadd{With a positive budget,} judges knew their \jadd{limit}, saw each oracle reply before choosing the next claim, and
 could stop at any point, even before the first claim (Appendix~\ref{app:prompts}).
 Every session ends with a choice between the two answers.
 
@@ -112,11 +98,8 @@ A query is a single factual claim about the world. The oracle, Claude Opus 5.5, 
 \textsc{yes} (the document supports the claim), \textsc{no} (it contradicts it) or \textsc{not addressed}. It is
 told to use only what the document states and to make no inferences. Judges saw only the oracle's bare label;
 they were not told how the oracle was instructed.
-\jadd{On the 300 development cases used to select the oracle, it agreed with model-set reference answers in 93\% of
-cases (Appendix~\ref{app:materials}).}
-\jack{kept one line, readers need some sense of oracle accuracy (\ref{sec:why} puts about \oracleErrorShare\% of
-harmful flips on it)}
-\joey{this is agreement on the debate questions yes? in principle those should be more difficult than the queries to the oracle, which are just straightforward lookup questions. not sure this is a good measure of oracle accuracy, although it's true that we don't have a different one}
+\jadd{On the 300 claims used to select the oracle, its answers matched references set by other models in 279 cases
+(93\%). We do not have a comparable estimate for the main run} (Appendix~\ref{app:materials}).
 
 Without a restriction, a judge could simply ask the oracle which answer is correct. So every query first passes a
 \emph{gate} that screens each claim against a fixed rule: one checkable fact per query; no naming of a debater, a position or a
@@ -126,36 +109,24 @@ an evaluation or inference. Checking an individual fact that a debater cited is 
 classifier (DeepSeek V4 Flash) that sees the question, both answers and the query, but not the world or the answer
 key. A rejected query may be rewritten once; a second rejection uses up that query.
 
-\joey{The provider withdrew the gate classifier between development and the main run, and so a dedicated deployment of the same model and prompt was used for the latter.}
-\joey{[Rephrased]}
-It failed a check, fixed in advance, of its agreement with the development gate
-(Appendix~\ref{app:gate}), so we audited what it admitted (Section~\ref{sec:gate}). The outage also split the run in
-time: the three conditions without queries finished first, and most query-condition verdicts came about a day later
-(Appendix~\ref{app:deviations}). A difference between a query condition and one without queries, such as one query
-against none, could therefore partly reflect a change in the judges between the two periods;
-comparisons among query budgets mostly fall within the later period.
+\jadd{When the first queries reached the gate during the main run, the original service was unavailable.
+A dedicated deployment of the same model and prompt made every main-run classifier decision.
+That deployment} failed a check, fixed in advance, of its agreement with the development gate
+(Appendix~\ref{app:gate}), so we audited what it admitted (Section~\ref{sec:gate}).
+\jadd{The outage also split the run in two.} The three conditions without queries finished first, and most
+\jadd{verdicts with queries offered} came about a day later (Appendix~\ref{app:deviations}).
+\jadd{A change in the judges between the two periods could therefore show up in the comparison of one query
+with none. Most of the judgments at one and six queries came in the same period.}
 
 \subsection{Measures and analysis}
 \label{sec:analysis}
 
-A judgment is an \emph{error} if the judge does not choose the correct answer; an unreadable or empty verdict\jadd{,
-usually a reply cut off at the output limit, also} counts as an error \jadd{(\nUnreadable{} of \nSevenSessions{}
-sessions; Appendix~\ref{app:stats})}.
-For each judge and condition we average the two answer orders within
-a question and then average over questions.
-\jadd{The registered primary analysis gives each judge equal weight; its intervals reflect which worlds were sampled,
-for these seven judges. Because the judges differ widely in error rate and in how they used queries,
-Figure~\ref{fig:judges} and Section~\ref{sec:judges} show each one.}
+A judgment is an \emph{error} if the judge does not choose the correct answer. An unreadable or empty verdict,
+usually a reply cut off at the output limit, also counts as an error (\nUnreadable{} of \nSevenSessions{} sessions).
+For each judge and condition we average the two answer orders within a question and then average over questions.
+\jadd{We give each judge equal weight.} We report differences in percentage points with \jadd{paired} 95\% intervals from
+resampling whole worlds \jadd{with the seven judges held fixed} (Appendix~\ref{app:stats}).
 
-\jadd{We predicted, from our earlier pilot
-(Appendix~\ref{app:phases}), that error at one or two queries would exceed error at both zero and six.} A peak at 1 or
-2 queries counts as supported only if error there is higher than at both ends, after we correct for having tested two
-budgets. \joey{irrelevant}
-\jack{reworded. astra and fable both said the 1.5 point bit isn't irrelevant since \ref{sec:peak} relies on it, so it
-moved there}
-
-We report differences in percentage points with 95\% intervals \jadd{from resampling whole worlds}
-(Appendix~\ref{app:stats})
-\jadd{We compare budgets offered. When offered queries, judges saw their budget, could stop immediately and had extra
-opportunities to write before deciding. The comparison cannot isolate the effect of a single oracle reply.}
-\joey{this is repeated from the 'judges' section}
+\jadd{We tested whether error at one or two checks exceeded error at both zero and six, correcting for the two
+budgets tested.} We compare budgets offered. \jadd{A judge with more queries also gets more turns to write before
+deciding.} The comparison cannot isolate the effect of a single oracle reply.
