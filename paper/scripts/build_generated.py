@@ -522,6 +522,15 @@ assert all(abs(v) <= 0.3 for j, v in fall.items() if j not in ("haiku", "qwen38"
 six_zero = {j: cur[j]["debate_k6"]["estimate"] - cur[j]["debate_k0"]["estimate"] for j in JUDGE_ORDER}
 assert {j for j, v in six_zero.items() if v > 0} == {"luna", "terra", "sol", "opus"}
 assert {j for j, v in six_zero.items() if v < 0} == {"haiku", "qwen38", "sonnet"}
+# Each budget has two answer orders per question and judge. Convert unrounded rates back to net counts.
+net_fall = {j: round(fall[j] * 2 * n_counted / 100) for j in JUDGE_ORDER}
+assert abs(sum(net_fall.values()) - comp["D16"]["estimate"] * COUNTS["pairs"]) < 1e-6
+macro("nFallOneSix", str(sum(net_fall.values())))
+macro("nFallHaikuQwen", str(net_fall["haiku"] + net_fall["qwen38"]))
+gpt_change = [100 * six_zero[j] for j in ("luna", "terra", "sol")]
+macro("dGptLow", f"{min(gpt_change):.2f}")
+macro("dGptHigh", f"{max(gpt_change):.2f}")
+macro("dOpusSixZero", f"{100 * six_zero['opus']:.2f}")
 macro("auditViolShare", f"{dr['VIOLATES'] / sum(dr.values()) * 100:.1f}")
 macro("auditBordShare", f"{dr['BORDERLINE'] / sum(dr.values()) * 100:.1f}")
 assert 0.24 < gd["rejected"]["VIOLATES"] / AUDIT["labels_by_source"]["main"]["VIOLATES"] < 0.28   # "about a quarter"
