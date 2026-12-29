@@ -6,14 +6,11 @@ Debate was proposed as a way for a weak judge to oversee stronger systems: two m
 the judge only has to decide who argued better \citep{irving2018debate}. With optimal debaters, a polynomial-time
 judge can in this way decide any problem in PSPACE. Much of the related theory concerns how little the judge needs
 to check. A verifier can decide such a debate after reading a constant number of bits of it
-\citep{condon1995pcds}; \citet{browncohen2024doubly} give protocols in which the verifier makes a constant number of
-queries to an oracle standing for human judgment; and \citet{browncohen2026dqc} show that a number of queries to the
-transcript logarithmic in the input length is always enough and is sometimes needed. In all of these results it is
-the protocol, and not the judge's discretion, that fixes what gets checked: the disagreement is narrowed to one or a few
-claims via the debaters or random choice, which are then verified explicitly.
-\jack{Condon is 1995, not really ``since then''. and the 2026 result is for a stated class (PSPACE/poly), worth
-saying}
-\joey{good catch. the claim about the original protocol already says PSPACE, do you want more qualification?} 
+\citep{condon1995pcds}. \citet{browncohen2024doubly} give protocols in which the verifier makes a constant number of
+queries to an oracle standing for human judgment. \jadd{For PSPACE/poly,} \citet{browncohen2026dqc} show that
+\jadd{logarithmically many bit queries to the input and debate transcript suffice and can be necessary.
+Our judges check factual claims against a hidden document. In the theoretical results the protocol determines
+what gets checked, either through the debaters' moves or by random choice.}
 The guarantees also assume debaters that play well. A bounded honest
 debater can lose to a flawed argument if the flaw is sufficiently difficult to locate
 (the so-called ``obfuscated arguments'' tactic) \citep{barnes2020obfuscated}, a problem that
@@ -29,7 +26,7 @@ which a single expert argues for an answer that is wrong half the time. This hel
 \citep{michael2023debate}, for language-model debaters \citep{khan2024debating} and across several kinds of task
 \citep{kenton2024scalable}, and training debaters by self-play raised judge accuracy further
 \citep{arnesen2024training}.
-Against simpler baselines the picture is less favourable: \citet{kenton2024scalable}
+Against simpler baselines the picture is less \jadd{favorable}. \citet{kenton2024scalable}
 found that on extractive reading tasks debate did not match a judge who is simply given the source text, the ordering we also
 see between our document-only and debate-only conditions (Section~\ref{sec:world}).
 
@@ -47,12 +44,10 @@ apart from earlier phases of this project \citep{marcellino2026limited}.
 \paragraph{Why a little checking could mislead.}
 That limited verification need not help has precedent outside machine learning.
 People choosing evidence to decide between two hypotheses tend to select data that cannot discriminate between them, and then base their judgment on it
-\citep{doherty1979pseudo}; in a hidden rule-discovery task,
+\citep{doherty1979pseudo}. In a hidden rule-discovery task,
 language models acting as agents similarly proposed tests that would confirm their current
 hypothesis rather than ones that could refute it \citep{jhaveri2026falsify}. In humans, attaching fact-check warnings
 to some false headlines raised belief in the false headlines left unmarked \citep{pennycook2020implied}. Language
 models can be led to false conclusions by a selection of true statements \citep{hu2026lying},
-and can be distracted by the addition of irrelevant or inconclusive context \citep{shi2023distracted,cuconasu2024noise};
-\jack{Hu et al. is multi-agent so scope it}
-\joey{the claim about Hu is true as stated, not sure it needs qualification}
-our observations in Section~\ref{sec:why} are consistent with this pattern.
+and can be distracted by the addition of irrelevant or inconclusive context \citep{shi2023distracted,cuconasu2024noise}.
+Our observations in Section~\ref{sec:why} are consistent with this pattern.

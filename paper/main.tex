@@ -24,16 +24,10 @@
 \graphicspath{{figures/}}
 \input{generated/numbers}
 
-% Placeholders and notes. \joey marks a section Joey writes; \ournote marks an open item on our side.
-\definecolor{notegray}{gray}{0.42}
-\newcommand{\joey}[1]{{\color{red}#1}}
-\newcommand{\claude}[1]{{\color{blue}#1}}
-% Jack's markup: \jadd = new text, \jack = Jack's notes; both green, notes in brackets. Cut text is removed.
+% Green text marks revisions to the December 24 draft.
 \definecolor{jackgreen}{RGB}{0,123,56}
 \DeclareRobustCommand{\jadd}[1]{{\hypersetup{linkcolor=jackgreen,citecolor=jackgreen}\color{jackgreen}#1}}
 \pdfstringdefDisableCommands{\def\jadd#1{#1}}
-\DeclareRobustCommand{\jack}[1]{{\hypersetup{linkcolor=jackgreen}\color{jackgreen}\sffamily\small [#1]}}
-\newcommand{\ournote}[1]{{\color{orange!70!black}[Open: #1]}}
 \newcommand{\pp}{points}
 
 \title{Does limited judge-directed verification help AI debate judges?}
@@ -42,10 +36,6 @@
 
 \begin{document}
 \maketitle
-\noindent{\sffamily\small\joey{red is you}, \jadd{green is me (new text, notes in [brackets]). cut stuff is just gone. on
-your sections I only left notes. (a)/(b) means either works, your pick.}}
-
-\medskip
 
 % Section files. Joey: abstract, introduction, background, discussion. Jack: methods, results, limits, appendix.
 \begin{abstract}
@@ -58,7 +48,6 @@ your sections I only left notes. (a)/(b) means either works, your pick.}}
 \input{sections/results}
 \input{sections/discussion}
 
-% References: add entries to references.bib, cite with \citep{key} or \citet{key}, then uncomment these two lines.
 \bibliographystyle{plainnat}
 \bibliography{references}
 
