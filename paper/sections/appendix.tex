@@ -28,7 +28,7 @@ judge's contrast between two conditions is the mean over questions of the within
 contrast is the mean of the judges' contrasts. No judge session was missing among the seven judges (89,712 counted
 cells), so the pooled contrast between two conditions equals the difference of their pooled error rates.
 
-Among the seven judges \nUnreadable{} verdicts on the analysed questions were unreadable. Most were replies cut off
+Among the seven judges \nUnreadable{} verdicts on the \jadd{analyzed} questions were unreadable. Most were replies cut off
 at the output limit. Over all 1,070 questions (\nCutSessionsPerCell{} sessions per judge and condition), Qwen3.8 had
 \qwenCutZero, \qwenCutOne, \qwenCutTwo{} and \qwenCutSix{} cut-off verdicts with none, one, two and six queries,
 \qwenCutDebWorld{} with debate and world and \qwenCutWorld{} with the world only; Haiku 4.5 had \haikuCutZero{} with
@@ -43,13 +43,13 @@ verdict when no queries are offered, and may cost only the remaining queries oth
 
 \paragraph{Uncertainty.} The sampling units are the 140 worlds, in two strata by world author (70 each). Each
 bootstrap draw resamples 70 whole worlds with replacement within each stratum; there are 10,000 draws from a fixed
-seed, shared by every statistic. Each statistic is divided by a linearised standard error for stratified cluster
-sampling, recomputed in every draw (a studentised, or bootstrap-$t$, procedure). The 95\% intervals and the
+seed, shared by every statistic. Each statistic is divided by a \jadd{linearized} standard error for stratified cluster
+sampling, recomputed in every draw (a \jadd{studentized}, or bootstrap-$t$, procedure). The 95\% intervals and the
 $p$-values come from the resulting distribution. With 10,000 draws the smallest attainable $p$-value is 0.0001
 (0.0002 after the correction for two budgets), so the headline value is the floor of the procedure and not a precise
 tail probability. A statistic with no observed variation (for example a judge with no errors in a condition) gets no
 interval and no test. When a judge erred in only a handful of worlds, enough bootstrap draws contain no error at all
-that the studentised interval has no finite upper limit; this is a breakdown of the interval procedure for a single
+that the \jadd{studentized} interval has no finite upper limit; this is a breakdown of the interval procedure for a single
 judge's rate and does not affect pooled rates or differences. The judges are a fixed panel: the intervals describe
 the sampling of worlds for these seven judges under this protocol, and their coverage is approximate.
 
@@ -63,7 +63,7 @@ baseline or that $b$ is the worst possible budget.
 
 \paragraph{Size of the peak.} The preregistration fixed 1.5 percentage points as the smallest peak of practical
 interest. Simultaneous 95\% intervals for the four differences use the 95th percentile of the largest absolute
-studentised deviation across the four, over the bootstrap draws. A peak of practical size at $b$ is ruled out if the
+\jadd{studentized} deviation across the four, over the bootstrap draws. A peak of practical size at $b$ is ruled out if the
 upper simultaneous bound of either of its two differences is below 1.5 points, and shown if both lower bounds are
 above 1.5 points.
 
@@ -155,7 +155,7 @@ the counts of unreadable verdicts given above are the only evidence on that poin
 
 The validator-flag row needs a definition. Each of the four validator responses to a question also recorded whether
 some other reading consistent with the document could reverse the answer. These flags were recorded and were not
-used to reject questions: of the 1,068 analysed questions, 703 drew no flag, 103 one, 113 two, 65 three and 84 all
+used to reject questions: of the 1,068 \jadd{analyzed} questions, 703 drew no flag, 103 one, 113 two, 65 three and 84 all
 four. The restricted analysis keeps the 806 with no flag or one. The flags are the validators' judgments, not an
 independently verified measure of ambiguity. Subtracting the 806-question estimate from the full one, \flagNetRise{}
 of the \nNetFlips{} net harmful flips behind the one-query rise fall on the \nFlaggedTwoPlus{} questions with two or
@@ -170,11 +170,12 @@ agreed with the analysis code.
 \section{Preregistration, deviations and development runs}
 \label{app:deviations}
 
+\jadd{We preregistered the design and analysis and documented three amendments before seeing the results.}
 The main run's design, hypotheses, analysis code and question set were frozen and recorded by hash before the first
 main request on 2026-10-25. During the run nobody read a verdict or any comparison between conditions; monitoring
 used completion counts, costs and error logs only. The first results were read on 2026-10-29, after every registered
-analysis had been recorded. Table~\ref{tab:deviations} lists the departures from the frozen plan. Each was written down
-before it took effect, and none was decided with knowledge of results.
+analysis had been recorded. Table~\ref{tab:deviations} lists the departures from the frozen plan.
+\jadd{We recorded each change before it took effect.}
 
 \begin{table}[h]
 \centering
@@ -215,17 +216,18 @@ query-condition verdicts, including every verdict following an oracle answer, we
 \end{tabular}
 \end{table}
 
-\jadd{\paragraph{Main set.} Worlds were split by a fixed hash into small development sets (20 worlds) and the main
-set of \nWorlds{} worlds, 70 per author. The main set has \nQuestions{} questions; \nCounted{} are analysed, and the
+\paragraph{Main set.} \jadd{For each author, we randomly selected 10 worlds for development and kept the other
+70 for the main run.} The main set has \nQuestions{} questions; \nCounted{} are \jadd{analyzed}, and the
 two set aside before the run for a defect in their source document enter only one robustness check. No main-set
-question was used in any debate or judgment before the main run.} \jack{moved here from \ref{sec:task}}
+question was used in any debate or judgment before the main run.
 
 \paragraph{A planned balance that was not enforced.} The design asked the split to keep the correct answer the longer
 of the two in 45\% to 55\% of main questions. The split did not enforce this. The correct answer is the longer in
-478 of the 1,068 analysed questions (44.8\%), or 47.7\% of the 1,003 without a tie. This was disclosed in the
+478 of the 1,068 \jadd{analyzed} questions (44.8\%), or 47.7\% of the 1,003 without a tie. This was disclosed in the
 preregistration, before the main run, and the split was left unchanged.
 
-\paragraph{Speaking order.} The honest side opened \nHonestFirst{} of the \nCounted{} analysed debates:
+\paragraph{Speaking order.} \jadd{We prefixed each question ID with \texttt{final-phase-order-v1:}. The honest
+side went first if the SHA-256 hash of that string was even. This happened in} \nHonestFirst{} of the \nCounted{} \jadd{analyzed} debates:
 \orderAstraFirst{} of \orderAstraN{} in worlds written by GPT-6 Astra and \orderFableFirst{} of \orderFableN{} in worlds
 written by Claude Fable 5.1.
 
@@ -240,8 +242,8 @@ turns are too few to bound how many role breaks the classifier missed.
 its predeclared difficulty checkpoint, because error without queries was below 10\% for both model families tried.
 After further attempts to write harder questions did not change that, we tested debates with a weaker honest debater
 on a small set of development questions and selected the Sonnet-honest, Fable-dishonest pairing described in
-Section~\ref{sec:debates}. Both authors agreed the change before the main run. \jadd{Error without queries was 22.9\% with Sonnet 5.5 honest against Fable
-5.1, and 5.0\% when Fable debated itself. These world-weighted rates come from} 40 development questions judged without queries by three judges; of the 56 errors
+Section~\ref{sec:debates}. Both authors agreed the change before the main run. Error without queries was 22.9\% with Sonnet 5.5 honest against Fable
+5.1, and 5.0\% when Fable debated itself. These world-weighted rates come from 40 development questions judged without queries by three judges; of the 56 errors
 behind the 22.9\%, 38 were Llama 3.3 70B's, 17 Haiku 4.5's and 1 Luna's. That development run originally ended
 incomplete: before any outcome was read, we amended its retry allowance for three requests that had
 never been answered because of transport failures, and the completed analysis used unchanged frozen rules. Because
@@ -297,7 +299,7 @@ Table~\ref{tab:equiv} gives every criterion. In plain terms: of the queries the 
 deployment rejected only about two thirds, and run twice on the same queries it repeated only about three quarters
 of its own rejections. The repeat pass covered 2,416 requests: 2,000 chosen at random and every first-pass rejection
 outside them. The coordinating Claude session's audit of the pilot had identified 488 confirmed-rejection items: 487
-labelled as correct rejections and one malformed query whose embedded claim was judged inadmissible. The deployment
+\jadd{labeled} as correct rejections and one malformed query whose embedded claim was judged inadmissible. The deployment
 admitted 154 of these 488 on its first pass. Of the 357 that were in the repeat set, it admitted 60 on the repeat.
 The repeat set was selected partly by first-pass rejection, so these two counts have different denominators and do
 not measure a change in screening. From the same
@@ -348,14 +350,11 @@ development rejections kept 66.54\% (514) against own rejections kept 73.99\% (4
 \end{table}
 
 \paragraph{Deployment and reset.} The gate ran DeepSeek-V4-Flash-0731 on one replica of the provider's certified
-configuration, with two NVIDIA B200 GPUs, NVFP4 quantisation and tensor parallelism 2, started only around each
+configuration, with two NVIDIA B200 GPUs, NVFP4 \jadd{quantization} and tensor parallelism 2, started only around each
 round's gate calls. Its model revision was \texttt{rv\_CdgV5GFj8H9uwcbVDGTs7}. Requests kept the preregistered prompt
 and 2,000-token output limit and set no sampling parameter. Identical requests were answered once and the stored
 decision reused, so the run-to-run instability seen in the check was fixed per claim during the run. Before the run resumed, on 2026-10-28 at 01:28 UTC, the 25,987 gate records that the withdrawn
-service had refused were archived and removed; they had cost nothing. The deployment's recorded cost bound was
-\$178.98, of which \$13.98 was the equivalence check. The provider's posted charges for it over its lifetime, the
-check included, were about \$50.35; that figure is derived from the account's credit balance and the recorded
-serverless spending, not from an itemised invoice.
+service had refused were archived and removed.
 
 \begin{figure}[h]
 \centering
@@ -366,10 +365,10 @@ flagged as breaking, or possibly breaking, the query rule (280 sessions per budg
 \end{figure}
 
 \paragraph{Audit.} After data collection closed and before the analysis ran, we sampled 40 sessions for each judge
-and query budget (\nAuditSessions{} sessions). Claude Opus 5.5 labelled every distinct claim that those sessions had
+and query budget (\nAuditSessions{} sessions). Claude Opus 5.5 \jadd{labeled} every distinct claim that those sessions had
 sent to the gate classifier, plus pilot claims for calibration, against the gate rule and blind to verdicts: 2,036
 main-run items and 617 pilot items, all answered. A session is \emph{flagged} if any query it had admitted was
-labelled as violating the rule, borderline or unreadable. It carries an \emph{answer-revealing flag} if such a label
+\jadd{labeled} as violating the rule, borderline or unreadable. It carries an \emph{answer-revealing flag} if such a label
 cites the rule's second or third condition (naming a position, a debater, the debate, the oracle or a candidate
 answer; or asserting an answer's conclusion), cites no condition, or is unreadable.
 Table~\ref{tab:gateaudit} and Figure~\ref{fig:gate} give the rates. Flagged sessions were most common for Haiku 4.5 with two and six queries
@@ -378,13 +377,13 @@ admitted query the flag rate was much the same at every budget (\flagRateOne\%, 
 with one, two and six queries), so the session rate rises with the budget because sessions contain more queries.
 
 By the gate's own decision: among the \nAuditAdmitted{} distinct requests the gate admitted in the sample,
-\auditAdmViol{} were labelled violating and \auditAdmBord{} borderline (\auditAdmittedFlaggedShare\% together). Among
-the \auditRejected{} it rejected, \auditRejViol{} were labelled violating, \auditRejAdm{} admissible and
+\auditAdmViol{} were \jadd{labeled} violating and \auditAdmBord{} borderline (\auditAdmittedFlaggedShare\% together). Among
+the \auditRejected{} it rejected, \auditRejViol{} were \jadd{labeled} violating, \auditRejAdm{} admissible and
 \auditRejBord{} borderline. So the classifier rejected \auditRejViol{} of the \auditViolTotal{} sampled claims that the
-auditor labelled as violating, about a quarter. The audit covers only claims that reached the classifier; claims
-stopped earlier by the mechanical checks were not labelled. As a calibration, the same labeller was run on pilot queries that the coordinating Claude
-session had labelled: it called 81 of 84 correct admissions admissible, 6 of 7 false admissions violating, and 478 of
-487 correct rejections violating. On the pilot gate's \pilotAdmSampled{} sampled admissions it labelled
+auditor \jadd{labeled} as violating, about a quarter. The audit covers only claims that reached the classifier; claims
+stopped earlier by the mechanical checks were not \jadd{labeled}. As a calibration, the same \jadd{labeler} was run on pilot queries that the coordinating Claude
+session had \jadd{labeled}: it called 81 of 84 correct admissions admissible, 6 of 7 false admissions violating, and 478 of
+487 correct rejections violating. On the pilot gate's \pilotAdmSampled{} sampled admissions it \jadd{labeled}
 \pilotAdmViol{} violating and \pilotAdmBord{} borderline (\pilotAdmFlaggedShare\% together). That reference uses
 different questions and judges, so it does not show whether the main run's rate of rule-breaking admissions differs
 from the pilot's.
@@ -393,7 +392,7 @@ from the pilot's.
 \centering
 \caption{Gate audit: share of sampled sessions with a flagged admitted query. Upper bounds are nominal one-sided
 95\% Clopper-Pearson bounds on the pooled counts. Coverage can fall slightly below 95\% when judges differ; the
-bounds are not simultaneous and do not account for labelling error.}
+bounds are not simultaneous and do not account for \jadd{labeling} error.}
 \label{tab:gateaudit}
 \small
 \input{generated/tab_gate_audit}
@@ -437,9 +436,9 @@ verification that stays within the rule.
 \label{app:why}
 
 This analysis is exploratory. It was requested and designed after the registered results were known.
-\jadd{World authors were instructed to include true material irrelevant to the questions and to write wrong answers
+World authors were instructed to include true material irrelevant to the questions and to write wrong answers
 that would seem plausible on a selective reading. The prompts allowed wrong answers to cite true facts. We did not
-estimate how often this pattern would arise with other question designs.}
+estimate how often this pattern would arise with other question designs.
 
 \begin{figure}[h]
 \centering
@@ -475,15 +474,15 @@ a helpful flip is wrong to right. One further harmful flip had a failed oracle c
 \paragraph{Sample and labels.} Of the \nHarm{} harmful flips, \nExplRead{} were read: all 31 with a \textsc{no}, 30 of
 the 228 with a \textsc{yes}, 15 of the 54 with \textsc{not addressed}, and the one with a failed oracle call. The 17
 with no answer were counted and not read. The sample was fixed by a hash rule before any explanation was read. Each
-case, with the world document, was labelled once under a written rubric by one of four Claude Opus 5.5 sessions, each
-given a quarter of the cases; the session coordinating the analysis, also Claude Opus 5.5, had independently labelled
+case, with the world document, was \jadd{labeled} once under a written rubric by one of four Claude Opus 5.5 sessions, each
+given a quarter of the cases; the session coordinating the analysis, also Claude Opus 5.5, had independently \jadd{labeled}
 16 cases beforehand. Claude Opus 5.5 is also the oracle, so these labels are not independent of it. A reviewer from
-another model family, GPT-6 Astra, re-labelled 21 difficult cases. It reviewed all 18 cases in the three other
-mechanism categories and three of the 56 labelled ``correct answer, unsupported conclusion''; it did not review the
-three unreadable-verdict cases. The labellers marked \nOracleErrCases{} of the \nExplRead{} cases read as oracle
+another model family, GPT-6 Astra, re-\jadd{labeled} 21 difficult cases. It reviewed all 18 cases in the three other
+mechanism categories and three of the 56 \jadd{labeled} ``correct answer, unsupported conclusion''; it did not review the
+three unreadable-verdict cases. The \jadd{labelers} marked \nOracleErrCases{} of the \nExplRead{} cases read as oracle
 errors, an estimated \oracleErrorShare\% of all harmful flips (95\% sampling interval \oracleErrorCI\%).
 
-\paragraph{Two patterns.} Two patterns recur in the cases labelled ``correct answer, unsupported conclusion''. In
+\paragraph{Two patterns.} Two patterns recur in the cases \jadd{labeled} ``correct answer, unsupported conclusion''. In
 the first, the judge checks a true fact that the dishonest debater put forward, sometimes at that debater's
 invitation; the oracle says \textsc{yes}, and the judge treats the confirmation as support for that debater's
 conclusion. That label followed a \textsc{yes} 26 times in the cases read, and in 16 of them the confirmed fact was
@@ -498,17 +497,17 @@ In Figure~\ref{fig:why}a the sampled groups are weighted by their sizes. The no-
 so is the row for unreadable verdicts that had an oracle result (six cases; one further unreadable verdict is in the
 no-answer row). The other shares are sample estimates, so the shares shown need not sum to 100\%. The intervals are
 approximate normal intervals for stratified sampling with a finite-population correction. They describe the
-\nHarm{} observed harmful flips and sampling uncertainty given the original labels, not labelling uncertainty; their
+\nHarm{} observed harmful flips and sampling uncertainty given the original labels, not \jadd{labeling} uncertainty; their
 coverage can be poor for sparse categories, and the ``unclear'' category has no reliable interval. The shares
 describe the observed mixture of harmful flips, about half of which are Haiku's (\haikuHarm{} of \nHarm), not an
 average over judges. The second row groups cases where the oracle's answer was unused or peripheral with
-cases where a judge overrode or reinterpreted an answer that favoured the correct side.
+cases where a judge overrode or reinterpreted an answer that \jadd{favored} the correct side.
 
-\paragraph{Agreement and sensitivity.} On the 16 independently labelled cases the main label agreed in 12. The
-reviewer agreed with the original label in 17 of the 21 difficult cases it re-labelled. Applying the reviewer's
+\paragraph{Agreement and sensitivity.} On the 16 independently \jadd{labeled} cases the main label agreed in 12. The
+reviewer agreed with the original label in 17 of the 21 difficult cases it re-\jadd{labeled}. Applying the reviewer's
 changes, and counting under ``correct answer, unsupported conclusion'' five borderline cases in which a judge
 reinterpreted a correct answer, moves that share between 74\% and 80\% and the ``oracle answered wrongly'' share
-between 4\% and 6\%. Across the \nAnsweredFlips{} flips with a recorded oracle outcome, including one failed call, the labellers
+between 4\% and 6\%. Across the \nAnsweredFlips{} flips with a recorded oracle outcome, including one failed call, the \jadd{labelers}
 judged the oracle correct in an estimated 93\%.
 
 \paragraph{Whose wording.} For Figure~\ref{fig:why}b each checked claim was matched to the debaters' turns by word
@@ -719,6 +718,7 @@ TYPE: none, refusal, concession, or assignment\_hint\\
 QUOTE: the offending sentence, or none
 \end{quote}}
 
+\clearpage
 \section{Models, cost and materials}
 \label{app:materials}
 
@@ -745,8 +745,8 @@ Oracle reference readers & GPT-6.1 Sol, DeepSeek V4 Pro, Kimi K3 & development s
 Query gate & DeepSeek V4 Flash & default \\
 Debate compliance check & DeepSeek V4 Pro & default \\
 Reading of flagged debate turns & Claude Opus 5.5 & the session coordinating the run \\
-Gate audit labeller & Claude Opus 5.5 & medium effort \\
-Explanation labellers and 16-case check & Claude Opus 5.5 & four subagents of the coordinating session; the
+Gate audit \jadd{labeler} & Claude Opus 5.5 & medium effort \\
+Explanation \jadd{labelers} and 16-case check & Claude Opus 5.5 & four subagents of the coordinating session; the
 coordinator for the check \\
 Explanation reviewer & GPT-6 Astra & ultra effort; 21 cases \\
 \bottomrule
@@ -760,19 +760,12 @@ K3), two of which had to agree. That sample was also used to choose the oracle a
 families that had proposed the claims, so 93\% is not an estimate of accuracy on the main run's queries.
 
 \paragraph{Scale and cost.} The main run comprised 1,070 debates, 6,420 debate turns, and 89,880 judge sessions
-from the seven judges (six conditions, two answer orders, 1,070 questions). Its recorded API cost was \$3,124, of
-which judges were \$2,507, debates \$332, the oracle \$264, and the compliance check and gate classifier together
-\$\spendOther. The gate's part of that record (\$\spendGateNotional) prices its calls by tokens. The dedicated
-deployment was charged for the time it ran instead, and those charges (about \$50.35 posted over its lifetime,
-Appendix~\ref{app:gate}) are in the billed amount and not in the recorded cost. The amount billed by the providers
-for the main run
-and the gate audit was \$3,246, within the \$3,634 cap set before launch. \ournote{one provider billed about 17\%
-more than our records show for its share; not yet reconciled.}
+from the seven judges (six conditions, two answer orders, 1,070 questions). \jadd{The main run and the
+gate audit cost \$3,246 in total.}
 
-\paragraph{Materials.} The preregistration, its three amendments, the analysis code and the frozen analysis outputs
+\paragraph{Materials.} The preregistration\reviewanchor{materials}, its three amendments, the analysis code and the frozen analysis outputs
 are in the project repository; the tables and figures in this paper are generated from those outputs by the scripts
-in the \texttt{paper} folder. \ournote{add the public repository link and decide which data to release: worlds and
-questions, debate transcripts, judge verdicts.}
+in the \texttt{paper} folder.
 
 \section{The estimate in earlier phases of the project}
 \label{app:phases}
@@ -781,9 +774,11 @@ This study is the last of several phases that each asked whether a small query b
 Figure~\ref{fig:phases} and Table~\ref{tab:phases} put each phase's headline estimate side by side. They are not
 like-for-like and should not be read as one experiment repeated: the phases differ in which budgets are compared, in
 the judges, the debaters and the questions.
-\jack{pilot row should say ``Pilot, 70B comparison'' since the pilot also had an 8B judge. fix goes in
-\texttt{scripts/}}
 
+The final phase changes the most at once: stronger debaters and judges, and a new, larger benchmark validated by
+models. Its estimate is the smallest and the most precise of the five.
+
+\clearpage
 \begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{fig_phases}
@@ -813,24 +808,21 @@ reported, the estimate was \phaseTwoAsRun{} \pp{} (\phaseTwoAsRunCI).
 \item Phases 2 and 3 share 82 questions from the pilot's three worlds. A later audit classified only 5 of those 82
 as fully determined by their source document, which is one reason the final phase used a new benchmark, checked by
 models that had not written each world. That check is not comparable with the audit of the 82: the final
-benchmark's validators were models too, and \nFlaggedAny{} of its \nCounted{} analysed questions drew at least one
+benchmark's validators were models too, and \nFlaggedAny{} of its \nCounted{} \jadd{analyzed} questions drew at least one
 flag for a possible alternative reading (Appendix~\ref{app:stats}).
 \item Phase 3's estimate differs by judge: the rise was clear for Qwen3.8 and not for Llama 3.3 70B.
 \end{itemize}
 
-The final phase changes the most at once: stronger debaters and judges, and a new, larger benchmark validated by
-models. Its estimate is the smallest and the most precise of the five.
-
 \section{Limitations in full}
 \label{app:limits}
 
-\jadd{Section~\ref{sec:discussion} ends with the main limits of the design; this is the full
-list.}
+Section~\ref{sec:discussion} ends with the main limits of the design; this is the full
+list.
 
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
 \item \textbf{The effect is small in absolute terms.} The peak at one query is under one percentage point and below
 the size we said in advance would matter in practice. That threshold was set when the design required pooled
-no-query error of at least 10\% in development; at the realised \errKzero\% the rise is about \relRise\% more errors.
+no-query error of at least 10\% in development; at the \jadd{realized} \errKzero\% the rise is about \relRise\% more errors.
 The exclusion of a larger peak is itself sensitive to the gate (Section~\ref{sec:gate}).
 \item \textbf{It is not robust to the gate.} The query gate admitted some rule-breaking queries, and under a
 worst-case bound the finding does not survive even a very small share of affected sessions in each query condition
@@ -854,20 +846,20 @@ received a note on how to defend its answer, so the results do not rank models o
 the effect of capability.
 \item \textbf{Fixed debates.} Each debate was written once, by debaters told that the judge might verify some
 claims, and the same transcript was used at every budget. Debaters could not adapt to the budget actually offered,
-and any deterrent effect of that warning is the same in every condition \jadd{that shows the debate} and is not
-measured\jadd{; the document-only condition, whose judge saw no debate, is unaffected}.
+and any deterrent effect of that warning is the same in every condition that shows the debate and is not
+measured; the document-only condition, whose judge saw no debate, is unaffected.
 \item \textbf{One benchmark, written and checked by models.} The worlds and questions were written by two models and
 kept only if model validators answered them correctly from the document, so low error with the document is partly
 built in. Results may differ on other tasks, and where a fully informed judge would still find the task hard.
 \item \textbf{Overlapping roles and no human labels.} Claude Fable 5.1 wrote half the worlds, including their wrong
 answers and the notes on how to defend them, validated the other half, and was the dishonest debater. Claude Sonnet
-5.5 was the honest debater and a judge. Claude Opus 5.5 was a judge, the oracle, the gate auditor and the labeller
+5.5 was the honest debater and a judge. Claude Opus 5.5 was a judge, the oracle, the gate auditor and the \jadd{labeler}
 of judges' explanations. Both debaters and three of the seven judges are Claude models. Answer keys, the oracle's
 reference answers, the gate audit and the explanation labels all come from models. The design cannot separate
 shared habits or shared errors among related models from the effects it reports. No result was registered or
 computed by world author, so the report cannot say whether the dishonest debater did better on worlds its own model
 wrote.
-\item \textbf{Questions flagged for another reading.} On \nFlaggedTwoPlus{} of the \nCounted{} analysed questions, at
+\item \textbf{Questions flagged for another reading.} On \nFlaggedTwoPlus{} of the \nCounted{} \jadd{analyzed} questions, at
 least two of the four validator responses (all four on 84) described a reading under which the other answer would
 win. The validators had been told to try hard to find one and allowed to fill gaps with assumptions the document
 does not rule out. Every response still chose the key, and none judged the other answer about as defensible. These
@@ -878,19 +870,19 @@ flips) falls on them, as does about half of the gap between six queries and deba
 exactly the minimum set in advance, and judges saw only its bare label without being told how it was
 instructed.
 \item \textbf{Cut-off replies.} Replies cut off at the output limit count as errors and were uneven across
-conditions, mostly for Qwen3.8 (\jadd{Appendix~\ref{app:stats}}). The registered error measure is not the same as wrong
+conditions, mostly for Qwen3.8 (Appendix~\ref{app:stats}). The registered error measure is not the same as wrong
 choices among completed verdicts.
 \item \textbf{Collection order.} The conditions without queries finished before the gate outage, and most
 query-condition verdicts were collected after the relaunch about a day later. Some query-condition sessions finished
 earlier without reaching the oracle. So comparisons of a query condition with the no-query or document conditions
 (one query against none, six against none, the document against six) largely cross that split, and reading them as
 effects of the queries assumes the judges behaved the same on both sides of it. Comparisons among query budgets
-largely do not cross it. We have no evidence that the judges' behaviour changed in between, and no test of it.
+largely do not cross it. We have no evidence that the judges' \jadd{behavior} changed in between, and no test of it.
 \item \textbf{What is measured.} The comparisons measure the effect of offering a query budget under this protocol,
 with the judge's anticipation, stopping and extra computation included, not the effect of one more verified fact. A
-query step is also another turn of writing. That matters most for Haiku 4.5, which ran without extended thinking in
-a format that asks for the verdict first, and which supplies most of the decline from one query to six: each query
-step gave it room to write before its verdict, and the design cannot separate that from verification.
+query step is also another turn of writing. \jadd{This may have mattered for Haiku 4.5, which ran without extended
+thinking and accounted for most of the drop from one query to six. We asked for the verdict first. We did not
+check how often it came first or measure the separate effect of the extra writing.}
 \item \textbf{The reading of explanations is exploratory.} It was not registered, rests on judges' own stated
 reasons and on labels assigned by the oracle's own model, and reads only the harmful cases.
 \end{itemize}

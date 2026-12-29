@@ -1,6 +1,7 @@
 # Final report (paper folder)
 
-Draft of the methods, results, figures and supplement for the final-phase report. The compiled draft is `main.pdf`.
+[Review copy](main.pdf) shows edits since the December 24 draft (`c82b383`) in green. Bracketed notes in
+the margin are for Joey. The [clean copy](clean.pdf) has the same text and figures without the markup.
 
 ## Who writes what
 
@@ -9,19 +10,26 @@ Draft of the methods, results, figures and supplement for the final-phase report
 | `sections/abstract.tex`, `introduction.tex`, `background.tex`, `discussion.tex`, `references.bib` | Joey |
 | `sections/methods.tex`, `results.tex`, `limits.tex`, `appendix.tex`, `scripts/`, `generated/`, `figures/`, `data/` | Jack |
 
-Each section is its own file, so two people can edit at once without conflicts. Joey's files hold gray
-`\joey{...}` placeholders. To quote a result, use its macro from `generated/numbers.tex` (for example `\errKone`) so
-the text stays in step with the data. Whoever changes the text rebuilds and commits `main.pdf` with it.
+Edit each section once for both copies. Changes in Joey's sections are suggestions. Use `\jadd{...}` for
+new wording and the macros in `generated/numbers.tex` for results (for example `\errKone`). Rebuild and
+commit both PDFs with any change to the manuscript.
+
+To move a note, move its `\reviewanchor{name}` with the passage or figure. Edit the matching
+`\reviewnote{name}{offset}{text}` in `review-notes.tex`. A positive offset raises the note.
+Remove both commands when the comment is resolved.
 
 ## Build
 
-Editing text needs only LaTeX, because the generated tables, numbers and figures are committed:
+The generated tables, numbers and figures are committed. To build both copies, run the following from
+the repository root. The review copy uses pdfLaTeX to record note positions between passes.
 
 ```
-cd paper && latexmk -pdf main.tex
+cd paper
+latexmk -pdf main.tex clean.tex
 ```
 
-Rerun the two scripts only if `data/` or the scripts change (needs Python with matplotlib):
+When the data or scripts change, regenerate the tables and figures from the repository root with
+Python and matplotlib before building the PDFs.
 
 ```
 python paper/scripts/build_generated.py   # numbers.tex and the tables, from paper/data
@@ -36,7 +44,9 @@ is missing, `style/report_fallback.sty` gives the same text block.
 
 ## Layout
 
-- `main.tex`: skeleton and section order.
+- `main.tex` sets the section order and builds the review copy.
+- `clean.tex` loads `main.tex` with markup disabled.
+- `review-notes.tex` holds the review colors, legend and margin notes.
 - `sections/`: one file per section (owners above).
 - `sections/appendix.tex`: the supplement (statistical details, deviations, per-judge tables, gate audit,
   explanation reading, prompts, models and cost, earlier phases, and the full list of limitations).

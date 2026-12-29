@@ -23,24 +23,17 @@ and posit that ``such tool-use capabilities will help judges to decide debates m
 
 We investigate a judge-side version of this hypothesis, constructing debates over fictional worlds with the world descriptions hidden from the judge,
 and giving the judge (rather than the debaters) limited access to an oracle to verify specific factual claims.
-Modeling tool use of this sort as costly \citep{browncohen2024doubly,michael2023debate}, we assess judge performance as a function of query budget across multiple capability levels.
-\jack{we didn't price anything or vary capability. maybe ``we vary how many checks the judge may make (0, 1, 2 or 6)
-for seven judges''}
-\joey{we're for sure varying judge capability, no? we don't have an explicit metric but e.g. haiku < sonnet < opus is common-sensically a capability ladder.
-    similarly, we don't explicitly assign a price to each query, but we're working under the assumption that in the real world verification
-will be limited, because of time, compute, or other practical constraints, summarized as ``costs''}
-The judge faces a pure decision problem, in which extra information cannot hurt an ideal rational decision-maker in expectation.
-Counterintuitively, we find that limited verification does not necessarily improve performance, and in fact may worsen it, especially given very few queries;
-\jack{asked astra and fable, both said this can't be ``surprisingly'' since it was our preregistered prediction from
-the pilot (cite it for that only, its oracle had bugs). worth adding the scale and numbers (\errKzero\% none,
-\errKone\% one, \errKsix\% six)}
-\joey{changed to ``counterintuitively''}
-we record an average error rate over the seven judge models of \errKone\% with one query available,
-as compared to \errKzero\% with no queries and \errKsix\% with six.
-We observe that judges sometimes select true but non-decisive statements made by the dishonest debater for verification,
-and relied too heavily on the resulting confirmation in their decision (per self-reported explanations).
-\jack{that's exploratory, and it's not really ``irrelevant''/``over-weighted'': judges checked a true fact the
-dishonest debater raised and took the yes as support. neon says mention the other pattern too (a loose check of the
-honest side's point getting a literal no)}
-\joey{hedged slightly with ``we observe,'' which is straighforwardly true}
+\jadd{Checking a claim can take time and money \citep{browncohen2024doubly,michael2023debate}. We vary how many
+claims the judge can check (0, 1, 2 or 6) and use seven judges of differing capabilities. We do not put a
+price on a check or try to isolate the effect of judge capability.}
+
+\jadd{An ideal judge could always decline to check anything, so giving it the option cannot hurt in expectation.}
+Counterintuitively, \jadd{the seven judges made more errors on average with one query available (\errKone\%) than
+with none (\errKzero\%) or six (\errKsix\%). We had predicted a peak at a small budget based on the pilot
+(Appendix~\ref{app:phases}).}
+
+\jadd{We later read explanations for cases the judges got right with no queries and wrong with one offered.
+Some judges checked a true but inconclusive detail and took the confirmation as support for the wrong answer.
+Others checked a loose paraphrase of the honest side's point and took a rejection of the paraphrase as a
+refutation of the point.}
 Our results are relevant for implementations of debate where the judge directs a limited verification tool.

@@ -10,7 +10,6 @@ Run: python paper/scripts/make_figures.py
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 
 import matplotlib
@@ -113,100 +112,84 @@ def fig_protocol() -> None:
     save(fig, "fig_protocol")
 
 
-# ---------------------------------------------------------------- figure: pooled error by arm
-def fig_error_by_arm() -> None:
-    fig, ax = plt.subplots(figsize=(5.5, 2.55))
-    fig.subplots_adjust(left=0.085, right=0.985, top=0.95, bottom=0.3)
-    xs = [0, 1, 2, 3]
-    vals = [seven(a) for a in BUDGET_ARMS]
-    base = vals[0][0]
-    ax.plot([-0.35, 3.35], [base, base], color=MUTED, lw=0.7, ls=(0, (3, 2)), zorder=1)
-    ax.plot(xs, [v[0] for v in vals], color=BLUE, lw=1.2, zorder=2)
-    for x, (m, lo, hi) in zip(xs, vals):
-        ax.plot([x, x], [lo, hi], color=BLUE, lw=1.4, zorder=3, solid_capstyle="round")
-        ax.plot([x], [m], "o", ms=5.5, mfc=BLUE, mec="white", mew=1.0, zorder=4)
-        ax.text(x, hi + 0.16, f"{m:.2f}%", ha="center", va="bottom", fontsize=7.6, color=INK)
-    refs = [("debate_world", 4.5), ("world_alone", 5.75)]
-    for arm, x in refs:
+# ---------------------------------------------------------------- figure: changes from each judge's baseline and absolute mean rates
+def fig_change_by_judge() -> None:
+    fig = plt.figure(figsize=(6.25, 3.15))
+    ax = fig.add_axes([0.074, 0.17, 0.565, 0.675])
+    rates = fig.add_axes([0.707, 0.17, 0.275, 0.675])
+    fig.text(0.012, 0.933, "a   Change from no queries", fontsize=9.6, weight="bold")
+    fig.text(0.012, 0.87, "Percentage points of error", fontsize=8, color=INK2)
+    fig.text(0.705, 0.933, "b   Mean error", fontsize=9.6, weight="bold")
+    fig.text(0.705, 0.87, "Percent of judgments", fontsize=8, color=INK2)
+    fig.add_artist(plt.Line2D([0.67, 0.67], [0.05, 0.965], color=GRID, lw=0.75, transform=fig.transFigure))
+
+    ax.set_xlim(-0.10, 4.32)
+    ax.set_ylim(-2.84, 1.91)
+    ax.set_yticks([-2, -1, 0, 1], ["−2", "−1", "0", "+1"])
+    ax.set_xticks([0, 1, 2, 3.25], BUDGET_LABELS)
+    ax.set_xlabel("Queries offered", labelpad=4)
+    ax.spines[["left", "bottom"]].set_visible(False)
+    ax.tick_params(length=0, pad=4)
+    for y in [-2, -1, 0, 1]:
+        ax.plot([-0.07, 3.30], [y, y], color=AXIS if y == 0 else GRID, lw=1 if y == 0 else 0.6, zorder=0)
+    ax.text(2.61, -2.78, "3–5 not tested", fontsize=7.2, ha="center", va="bottom", color=INK2)
+    # Label offsets keep near-coincident endpoints readable. All points are at the observed changes.
+    style = {
+        "luna": ("Luna", "#205493", "o", 1.62),
+        "terra": ("Terra", "#007780", "s", 1.24),
+        "sol": ("Sol", "#557537", "^", 0.86),
+        "opus": ("Opus", "#805099", "D", 0.48),
+        "mean": ("Mean", INK, "o", 0.07),
+        "sonnet": ("Sonnet", "#a16116", "v", -0.35),
+        "qwen38": ("Qwen3.8", "#bf4d2c", "P", -0.77),
+        "haiku": ("Haiku", "#af3166", "X", -2.48),
+    }
+    x = [0, 1, 2, 3.25]
+    sample = A1["seven_judge"]
+    primary = sample["primary"]["components"]
+    paired = [primary["D10"], primary["D20"], sample["secondary"]["pooled_k6_minus_k0"]]
+    for judge in [*sample["judges"], "mean"]:
+        label, color, marker, label_y = style[judge]
+        mean = judge == "mean"
+        if mean:
+            change = [0.0] + [100 * p["estimate"] for p in paired]
+            for k, p in enumerate(paired, 1):
+                lo, hi = [100 * z for z in p["ci95"]]
+                ax.vlines(x[k], lo, hi, color=INK, lw=1.25, zorder=5)
+                ax.hlines([lo, hi], x[k] - 0.05, x[k] + 0.05, color=INK, lw=1.25, zorder=5)
+        else:
+            curve = MAIN["curves"][judge]
+            baseline = curve[BUDGET_ARMS[0]]["estimate"]
+            change = [100 * (curve[arm]["estimate"] - baseline) for arm in BUDGET_ARMS]
+        width = 2.0 if mean else 1.18
+        ax.plot(x[:3], change[:3], lw=width, color=color, zorder=4 if mean else 1)
+        ax.plot(x[2:], change[2:], lw=width, color=color, ls=(0, (3, 2)), zorder=4 if mean else 1)
+        ax.plot(x, change, ls="none", marker=marker, color=color, ms=5.8 if mean else 5.1,
+                mec="white", mew=0.65, zorder=6 if mean else 3)
+        ax.plot([3.32, 3.55], [change[-1], label_y], lw=0.72, color=color, zorder=2)
+        ax.text(3.60, label_y, label, color=color, fontsize=7.9, weight="bold" if mean else "normal", va="center")
+
+    rates.set_xlim(0, 6)
+    rates.set_ylim(-0.33, 6.36)
+    rates.set_xticks([0, 2, 4, 6])
+    rates.set_yticks([])
+    rates.spines[["left", "bottom"]].set_visible(False)
+    rates.tick_params(length=0, pad=4)
+    rates.set_xlabel("Error (%)", labelpad=4)
+    rows = [*BUDGET_ARMS, "debate_world", "world_alone"]
+    labels = ["0 queries", "1 query", "2 queries", "6 queries", "Debate + document", "Document only"]
+    for i, (arm, label) in enumerate(zip(rows, labels)):
         m, lo, hi = seven(arm)
-        ax.plot([x, x], [lo, hi], color=INK2, lw=1.4, zorder=3, solid_capstyle="round")
-        ax.plot([x], [m], "s", ms=5, mfc=INK2, mec="white", mew=1.0, zorder=4)
-        ax.text(x, hi + 0.16, f"{m:.2f}%", ha="center", va="bottom", fontsize=7.6, color=INK)
-    ax.axvline(3.72, color=GRID, lw=0.8)
-    ax.set_xlim(-0.5, 6.35)
-    ax.set_ylim(0, 6.6)
-    ax.set_yticks([0, 1, 2, 3, 4, 5, 6])
-    ax.yaxis.grid(True, color=GRID, lw=0.6)
-    ax.set_axisbelow(True)
-    ax.set_ylabel("Judge error (%)")
-    ax.set_xticks(xs + [x for _, x in refs])
-    ax.set_xticklabels(BUDGET_LABELS + ["debate and\nworld document", "world document,\nno debate"])
-    ax.tick_params(axis="x", length=0, pad=4)
-    ax.text(1.5, -0.3, "Debate only: oracle queries offered to the judge", transform=ax.get_xaxis_transform(),
-            ha="center", va="top", fontsize=8, color=INK2)
-    ax.text(5.125, -0.3, "Judge reads the world itself", transform=ax.get_xaxis_transform(), ha="center", va="top",
-            fontsize=8, color=INK2)
-    ax.text(0.5, base - 0.1, "no-query level", ha="center", va="top", fontsize=6.6, color=MUTED)
-    save(fig, "fig_error_by_arm")
-
-
-# ---------------------------------------------------------------- figure: error by judge
-def fig_error_by_judge() -> None:
-    pp_in = 0.152  # inches per percentage point, the same in every panel
-    W, H = 5.5, 3.1
-    fig = plt.figure(figsize=(W, H))
-    bottom, low_h, gap_y = 0.47, 6.5 * pp_in, 0.4
-    cols_x, col_w, gap_x = 1.98, 0.93, 0.16
-    haiku_h = 10 * pp_in
-
-    def panel(judge, x0, y0, w, h, ylo, yhi, yticks, show_x, show_y):
-        ax = fig.add_axes([x0 / W, y0 / H, w / W, h / H])
-        cur = MAIN["curves"][judge]
-        xs = [0, 1, 2, 3]
-        est = [cur[a]["estimate"] * 100 for a in BUDGET_ARMS]
-        ax.plot([-0.4, 3.4], [est[0], est[0]], color=MUTED, lw=0.7, ls=(0, (3, 2)), zorder=1)
-        ax.plot(xs, est, color=BLUE, lw=1.1, zorder=2)
-        for x, a in zip(xs, BUDGET_ARMS):
-            lo, hi = (v * 100 for v in cur[a]["ci95"])
-            open_top = math.isinf(hi)  # too few errors for an upper limit: draw the lower part and mark it
-            top = cur[a]["estimate"] * 100 if open_top else hi
-            ax.plot([x, x], [lo, top], color=BLUE, lw=1.3, zorder=3, solid_capstyle="round")
-            if open_top:
-                ax.text(x + 0.02, top + 0.35, "*", ha="center", va="bottom", fontsize=9, color=INK2)
-            ax.plot([x], [cur[a]["estimate"] * 100], "o", ms=4.6, mfc=BLUE, mec="white", mew=0.9, zorder=4)
-        ax.set_xlim(-0.5, 3.5)
-        ax.set_ylim(ylo, yhi)
-        ax.set_yticks(yticks)
-        ax.yaxis.grid(True, color=GRID, lw=0.6)
-        ax.set_axisbelow(True)
-        ax.set_xticks(xs)
-        ax.set_xticklabels(BUDGET_LABELS if show_x else [])
-        ax.tick_params(axis="x", length=0, pad=3)
-        if not show_y:
-            ax.set_yticklabels([])
-            ax.tick_params(axis="y", length=0)
-        ax.set_title(JUDGE_NAME[judge], fontsize=7.8, color=INK, pad=4, loc="left", fontweight="bold")
-        return ax
-
-    hx = 0.5
-    axh = panel("haiku", hx, bottom, 1.08, haiku_h, 16, 26, [16, 18, 20, 22, 24, 26], True, True)
-    axh.set_ylabel("Judge error (%)")
-    grid = [["luna", "terra", "sol"], ["qwen38", "sonnet", "opus"]]
-    for r, row in enumerate(grid):
-        y0 = bottom + (1 - r) * (low_h + gap_y)
-        for c, judge in enumerate(row):
-            ax = panel(judge, cols_x + c * (col_w + gap_x) + 0.25, y0, col_w, low_h, 0, 6.5, [0, 2, 4, 6],
-                       r == 1, c == 0)
-            if c == 0 and r == 0:
-                ax.set_ylabel("Judge error (%)")
-                ax.yaxis.set_label_coords(-0.24, -0.17)
-    fig.text((cols_x + 0.25 + 1.5 * col_w + gap_x) / W, 0.085 / H * 1.2, "Oracle queries offered to the judge", ha="center",
-             va="bottom", fontsize=8, color=INK2)
-    fig.text((hx + 0.54) / W, 0.085 / H * 1.2, "Oracle queries offered", ha="center", va="bottom", fontsize=8, color=INK2)
-    fig.text((hx - 0.38) / W, (bottom + haiku_h + 0.62) / H,
-             "Every panel uses the same\nvertical scale: one point of\nerror is the same height.", ha="left",
-             va="bottom", fontsize=6.8, color=INK2, linespacing=1.3)
-    save(fig, "fig_error_by_judge")
+        y = 5.42 - i - (0.28 if i >= 4 else 0)
+        color = BLUE_DARK if i < 4 else "#007780"
+        rates.text(0, y + 0.30, label, fontsize=7.7, va="bottom", color=INK2)
+        rates.text(6, y + 0.30, f"{m:.2f}%", fontsize=7.7, va="bottom", ha="right", weight="bold")
+        rates.barh(y, 6, color="#f1f2f3", height=0.25)
+        rates.barh(y, m, color=color, height=0.25, alpha=0.70)
+        rates.hlines(y, lo, hi, color=INK, lw=1.2)
+        rates.vlines([lo, hi], y - 0.097, y + 0.097, color=INK, lw=1.1)
+    rates.axhline(1.98, color=GRID, lw=0.7)
+    save(fig, "fig_change_by_judge")
 
 
 # ---------------------------------------------------------------- figure: gate audit
@@ -334,7 +317,6 @@ def fig_phases() -> None:
 if __name__ == "__main__":
     fig_phases()
     fig_protocol()
-    fig_error_by_arm()
-    fig_error_by_judge()
+    fig_change_by_judge()
     fig_gate_audit()
     fig_explanations()
